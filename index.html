@@ -1,0 +1,2673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<title>Glory Day's Liquor Store</title>
+<meta name="theme-color" content="#123d2b"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-title" content="Glory Day's"/>
+<link rel="manifest" href="manifest.json"/>
+<link rel="apple-touch-icon" href="icon-192.png"/>
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"/>
+<style>
+:root{--bg:#0f172a;--card:#1e293b;--border:#334155;--text:#f1f5f9;--muted:#94a3b8;--accent:#3b82f6;--green:#22c55e;--red:#ef4444;--amber:#f59e0b}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.45;padding-bottom:env(safe-area-inset-bottom)}
+header{background:linear-gradient(135deg,#1e3a5f,#0f172a);border-bottom:1px solid var(--border);padding:.75rem .85rem;padding-top:max(.75rem,env(safe-area-inset-top));position:sticky;top:0;z-index:50}
+.header-top{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+header h1{font-size:1.1rem;font-weight:700}header h1 span{color:var(--accent)}
+.badges{display:flex;gap:.35rem;flex-wrap:wrap;align-items:center}
+.pill{font-size:.65rem;padding:.2rem .5rem;border-radius:999px;border:1px solid var(--border);background:#1e3a5f;color:var(--muted)}
+.pill.cloud{background:#14532d;color:#86efac;border-color:#166534}
+.pill.offline{background:#7c2d12;color:#fdba74}
+nav{display:flex;gap:.2rem;margin-top:.5rem;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+nav::-webkit-scrollbar{display:none}
+nav button{background:transparent;border:1px solid transparent;color:var(--muted);padding:.45rem .55rem;border-radius:8px;cursor:pointer;font-size:.7rem;font-weight:600;flex:0 0 auto;min-width:68px;white-space:nowrap}
+nav button.active{background:var(--accent);color:#fff}
+main{padding:.85rem;max-width:1100px;margin:0 auto}
+.view{display:none}.view.active{display:block;animation:fade .18s ease}
+@keyframes fade{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+.grid{display:grid;gap:.65rem}.grid-4{grid-template-columns:repeat(auto-fit,minmax(125px,1fr))}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:.9rem}
+.card h3{font-size:.68rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-bottom:.25rem;font-weight:600}
+.card .value{font-size:1.2rem;font-weight:700}
+.money{color:#60a5fa}.profit{color:var(--green)}.warn{color:var(--amber)}.danger{color:var(--red)}
+.muted{color:var(--muted)}.muted-sm{color:var(--muted);font-size:.68rem}
+.section-title{font-size:1rem;font-weight:700;margin:.4rem 0 .75rem;display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+.table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px;background:var(--card);-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:.78rem}
+th{text-align:left;padding:.55rem .65rem;background:#0f172a;color:var(--muted);font-size:.65rem;text-transform:uppercase;white-space:nowrap;border-bottom:1px solid var(--border)}
+td{padding:.55rem .65rem;border-bottom:1px solid var(--border);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+.badge{display:inline-block;padding:.12rem .45rem;border-radius:999px;font-size:.62rem;font-weight:700}
+.badge.ok{background:rgba(34,197,94,.15);color:#4ade80}
+.badge.low{background:rgba(245,158,11,.15);color:#fbbf24}
+.badge.out{background:rgba(239,68,68,.15);color:#f87171}
+.badge.thin{background:rgba(245,158,11,.15);color:#fbbf24;border:1px solid rgba(245,158,11,.4)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.3rem;padding:.55rem .9rem;border-radius:10px;border:none;font-size:.85rem;font-weight:700;cursor:pointer;min-height:42px;font-family:inherit}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-primary{background:var(--accent);color:#fff}.btn-success{background:var(--green);color:#052e16}
+.btn-danger{background:rgba(239,68,68,.2);color:#f87171;border:1px solid rgba(239,68,68,.35)}
+.btn-ghost{background:transparent;color:var(--muted);border:1px solid var(--border)}
+.btn-amber{background:var(--amber);color:#451a03}
+.btn-sm{padding:.35rem .55rem;font-size:.75rem;min-height:34px}.btn-block{width:100%}
+.form-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:.55rem;margin-bottom:.7rem}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:.5rem;margin-bottom:.75rem}
+label{display:block;font-size:.68rem;color:var(--muted);margin-bottom:.2rem;font-weight:600}
+input,select,textarea{width:100%;background:#0f172a;border:1px solid var(--border);color:var(--text);padding:.6rem .7rem;border-radius:10px;font-size:.9rem;outline:none;min-height:42px;font-family:inherit}
+input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+.search-box{margin-bottom:.75rem}
+.alert-banner{background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.35);color:#fcd34d;border-radius:10px;padding:.65rem .8rem;margin-bottom:.75rem;font-size:.82rem}
+.alert-banner.danger{background:rgba(239,68,68,.12);border-color:rgba(239,68,68,.35);color:#fca5a5}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:flex-end;justify-content:center;z-index:100}
+.modal-overlay.open{display:flex}
+.modal{background:var(--card);border:1px solid var(--border);border-radius:16px 16px 0 0;width:100%;max-width:480px;padding:1.15rem;max-height:92vh;overflow-y:auto;padding-bottom:max(1.15rem,env(safe-area-inset-bottom))}
+@media(min-width:520px){.modal-overlay{align-items:center;padding:1rem}.modal{border-radius:16px}}
+.modal h2{font-size:1.05rem;margin-bottom:.9rem}
+.modal-actions{display:flex;gap:.5rem;justify-content:flex-end;margin-top:.9rem;flex-wrap:wrap}
+.profit-box{background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.25);border-radius:10px;padding:.7rem;margin-top:.55rem;font-size:.85rem}
+.receipt{background:#fff;color:#111;border-radius:8px;padding:1rem;font-family:ui-monospace,monospace;font-size:.78rem;line-height:1.5}
+.receipt h3{text-align:center;font-size:.95rem;margin-bottom:.35rem;color:#111}
+.receipt .muted{color:#555}.receipt hr{border:none;border-top:1px dashed #999;margin:.45rem 0}
+.empty{text-align:center;padding:1.75rem 1rem;color:var(--muted);font-size:.85rem}
+#toast{position:fixed;bottom:max(1.1rem,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%) translateY(140%);background:#166534;color:#fff;padding:.65rem 1.1rem;border-radius:10px;font-size:.85rem;font-weight:600;z-index:200;transition:transform .25s ease;max-width:92vw;text-align:center;pointer-events:none}
+#toast.show{transform:translateX(-50%) translateY(0)}#toast.error{background:#991b1b}
+#lock-screen{position:fixed;inset:0;background:#0f172a;z-index:300;display:none;flex-direction:column;align-items:center;justify-content:center;padding:1.5rem;text-align:center}
+#lock-screen.open{display:flex}
+#lock-screen h1{font-size:1.4rem;margin-bottom:.35rem}#lock-screen p{color:var(--muted);margin-bottom:1.25rem}
+#lock-pin{font-size:1.6rem;letter-spacing:.4em;text-align:center;max-width:200px;margin:0 auto 1rem}
+.pad{display:grid;grid-template-columns:repeat(3,70px);gap:.55rem;justify-content:center}
+.pad button{width:70px;height:70px;border-radius:50%;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:1.35rem;font-weight:700;cursor:pointer}
+footer{text-align:center;padding:1.1rem;color:var(--muted);font-size:.72rem}
+.bar-row{display:flex;align-items:center;gap:.5rem;margin:.3rem 0;font-size:.8rem}
+.bar-track{flex:1;height:8px;background:#0f172a;border-radius:4px;overflow:hidden}
+.bar-fill{height:100%;background:var(--accent);border-radius:4px}
+.row-actions{display:flex;gap:.3rem;flex-wrap:wrap}
+@media print{
+  body *{visibility:hidden!important}
+  #receipt-content,#receipt-content *{visibility:visible!important}
+  #receipt-content{position:absolute;left:0;top:0;width:100%;border-radius:0}
+  .modal-overlay{background:#fff!important;align-items:flex-start!important}
+  .modal{max-width:100%!important;border:none!important;background:#fff!important;color:#000!important}
+}
+
+#auth-screen{position:fixed;inset:0;background:#0f172a;z-index:290;display:none;flex-direction:column;align-items:center;justify-content:center;padding:1.5rem}
+#auth-screen.open{display:flex}
+.auth-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.4rem;width:100%;max-width:360px}
+.auth-card h1{font-size:1.35rem;text-align:center;margin-bottom:.25rem}
+.auth-card p.sub{color:var(--muted);text-align:center;font-size:.82rem;margin-bottom:1.1rem}
+.auth-field{margin-bottom:.7rem}
+.owner-only.hidden-role{display:none!important}
+.pill.user{background:#1e3a5f;color:#93c5fd;border-color:#2563eb}
+nav button{font-size:.82rem}.pill,.badge,th,label,.muted-sm,.card h3{font-size:.75rem}
+#toast{z-index:400}
+@media print{.modal{max-height:none!important;overflow:visible!important}}
+/* UI refresh */
+:root{--bg:#0b1220;--card:#172238;--border:#2b3a55;--muted:#a9b6cc}
+.card,.table-wrap{border-radius:14px}
+main{padding:1rem}
+.section-title{font-size:1.15rem;margin-top:1rem}
+.card h3{text-transform:none;letter-spacing:0;font-size:.85rem}
+.card .value{font-size:1.4rem;font-variant-numeric:tabular-nums}
+#dashboard .grid .card:first-child{grid-column:1/-1;background:#1d4ed8;border-color:#3b82f6}
+#dashboard .grid .card:first-child h3,#dashboard .grid .card:first-child .value{color:#fff}
+#dashboard .grid .card:first-child .value{font-size:2.2rem}
+td{padding:.75rem .65rem;font-size:.85rem}
+th{text-transform:none}
+.btn:active:not(:disabled){filter:brightness(1.2)}
+:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+#quick{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr))}
+#quick .btn{min-height:72px;flex-direction:column;gap:0;background:#22314f;color:var(--text);line-height:1.25}
+#quick br{display:none}
+.profit-box{font-size:1rem}
+#cart .bar-row{font-size:.95rem;padding:.35rem 0;border-bottom:1px solid var(--border)}
+#cart>strong{display:block;font-size:1.6rem;margin-top:.5rem}
+#cart>div:not(.bar-row){font-size:1.2rem;font-weight:700;color:var(--green)}
+nav button::before{display:block;font-size:1.25rem}
+nav [data-view=dashboard]::before{content:"🏠"}nav [data-view=inventory]::before{content:"📦"}nav [data-view=sell]::before{content:"🛒"}nav [data-view=sales]::before{content:"🧾"}nav [data-view=purchases]::before{content:"🚚"}nav [data-view=credit]::before{content:"👥"}nav [data-view=expenses]::before{content:"💸"}nav [data-view=reports]::before{content:"📊"}nav [data-view=settings]::before{content:"⚙️"}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* Computer layout */
+@media screen and (min-width:900px){
+  body{padding-left:200px}
+  nav{position:fixed;top:0;bottom:0;left:0;width:200px;margin:0;padding:1rem .6rem;flex-direction:column;overflow-y:auto;background:#101a2e;border-right:1px solid var(--border)}
+  nav button{display:flex;align-items:center;gap:.7rem;text-align:left;font-size:.95rem;min-height:44px}
+  nav button::before{display:inline}
+  main{max-width:1200px;padding:1.5rem}
+  #dashboard .grid{grid-template-columns:repeat(3,1fr)}
+  #sell .card{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);column-gap:1.5rem;align-content:start}
+  #sell .card>*{grid-column:1}
+  #sell .card>#cart{grid-column:2;grid-row:1/span 3;align-self:start}
+  #sell .card>#cash-row{grid-column:2;grid-row:4}
+  #sell .card>#pay-bar{grid-column:2;grid-row:5}
+  #cart:empty::before{content:"Cart is empty. Tap a product to add it.";color:var(--muted)}
+}
+button.pill{cursor:pointer;font-family:inherit;min-height:36px;font-weight:700;color:var(--text)}
+#shift-drop{position:absolute;top:100%;right:.5rem;width:min(380px,calc(100% - 1rem));max-height:70vh;overflow-y:auto;z-index:60;box-shadow:0 12px 30px rgba(0,0,0,.6)}
+#login-screen{position:fixed;inset:0;background:var(--bg);z-index:280;display:none;align-items:center;justify-content:center;padding:1.5rem}
+#login-screen.open{display:flex}
+/* Light theme */
+:root{--bg:#f6f7f9;--card:#fff;--border:#e1e4ea;--text:#202124;--muted:#5f6368;--accent:#1a73e8;--green:#188038;--red:#d32f2f;--amber:#a15c00}
+input,select,textarea,th,#auth-screen,#lock-screen,#login-screen{background:#fff;color:var(--text)}
+header{background:#4285f4;color:#fff;border:0;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+header h1{font-size:1.25rem}
+header .pill,header button.pill{background:rgba(0,0,0,.28);color:#fff;border-color:transparent}
+#shift-drop{color:var(--text)}
+#menu-btn{background:none;border:0;color:#fff;font-size:1.6rem;min-width:44px;min-height:44px;cursor:pointer}
+.money{color:#1a73e8}.pill.user{text-transform:none}
+.badge.ok{color:#137333}.badge.low,.badge.thin{color:#8a4b00}.badge.out{color:#b3261e}
+.alert-banner{color:#7a4a00}.alert-banner.danger{color:#a50e0e}
+.btn-danger{color:#b3261e}
+#quick .btn{background:#fff;color:var(--text);border:1px solid var(--border)}
+nav{background:linear-gradient(#4285f4 55%,#0b0b52)}
+nav button{color:#fff;display:flex;align-items:center;gap:1rem;text-align:left;font-size:1rem;min-height:50px;flex:0 0 auto}
+nav button::before{display:inline}
+nav button.active{background:rgba(255,255,255,.25)}
+#stock-tabs{display:flex;background:#4285f4;border-radius:12px;margin-bottom:.8rem;overflow:hidden}
+#stock-tabs button{flex:1;background:none;border:0;border-bottom:4px solid transparent;color:#fff;padding:.8rem;font:inherit;font-weight:700;cursor:pointer}
+#stock-tabs button.on{border-bottom-color:#fff}
+#inventory .table-wrap{background:none;border:0}
+#inventory table,#inventory tbody{display:block}
+#inventory thead{display:none}
+#inventory tbody tr{display:grid;grid-template-columns:56px 1fr auto;column-gap:.8rem;background:#fff;border:1px solid var(--border);border-radius:14px;padding:.7rem;margin-bottom:.6rem}
+#inventory tbody tr:has(.badge.out){border-left:5px solid var(--red)}
+#inventory tbody tr::before{content:"🍾";grid-area:1/1/span 2;background:#eceff1;border-radius:12px;height:56px;display:grid;place-items:center;font-size:1.6rem}
+#inventory td{border:0;padding:0}
+#inventory td:nth-child(1){grid-area:1/2;font-size:1.05rem}
+#inventory td:nth-child(2){grid-area:1/3;text-align:right;font-size:1.4rem;font-weight:700}
+#inventory td:nth-child(3){grid-area:2/2;color:var(--muted)}
+#inventory td:nth-child(4){grid-area:2/3;text-align:right}
+#inventory td:nth-child(5){grid-area:3/2/auto/4;margin-top:.4rem}
+#inventory td.empty{grid-area:1/1/auto/4}
+#inventory tbody tr:has(.empty)::before{display:none}
+#fab{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom));z-index:60;display:flex;flex-direction:column;align-items:flex-end;gap:.6rem}
+#fab-btn{width:60px;height:60px;border-radius:50%;border:0;background:#e53935;color:#fff;font-size:2rem;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.3)}
+#fab-menu{display:flex;flex-direction:column;align-items:flex-end;gap:.5rem}
+#fab-menu[hidden]{display:none}
+#fab-menu button{background:#3c4043;color:#fff;border:0;border-radius:8px;padding:.8rem 1rem;font:inherit;cursor:pointer}
+main{padding-bottom:6rem}
+@media screen and (max-width:899px){
+  nav{position:fixed;top:0;bottom:0;left:0;width:min(290px,82vw);margin:0;padding:1.2rem .7rem;flex-direction:column;overflow-y:auto;z-index:80;transform:translateX(-105%);visibility:hidden;transition:transform .2s,visibility .2s}
+  body.menu-open nav{transform:none;visibility:visible;box-shadow:0 0 0 100vmax rgba(0,0,0,.45)}
+  #pay-bar{position:sticky;bottom:.5rem;z-index:5;padding-right:72px}
+}
+@media print{#fab{display:none}}
+body.staff :is(#dash-profit-today,#dash-profit-month,#dash-net-today,.o,#sell-preview .profit,[data-action=export-all],[data-action=export-sales],[data-action=clear-fb],[data-action=save-fb],[data-action=clear-pin]),body.staff #sales :is(th,td):nth-child(5),body.staff .card:has(>#dash-profit-today,>#dash-profit-month,>#dash-net-today),body.staff #sell-preview div:has(>.profit){display:none!important}
+#tick{position:fixed;inset:0;margin:auto;width:110px;height:110px;border-radius:50%;background:#188038;color:#fff;font-size:4rem;display:grid;place-items:center;z-index:350;pointer-events:none;animation:pop .45s ease both}
+#cart .bar-row:last-of-type{animation:pop .25s ease}
+#sync-status.busy::before{content:"⟳";display:inline-block;margin-right:.3rem;animation:spin 1s linear infinite}
+@keyframes pop{from{transform:scale(.6);opacity:0}70%{transform:scale(1.06)}to{transform:scale(1);opacity:1}}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* Bottle green and lager amber theme */
+:root{--bg:#f3f6f4;--card:#fff;--border:#d9e2dc;--text:#17211c;--muted:#55645b;--accent:#146c43;--green:#146c43}
+header,nav,#stock-tabs{background:#123d2b}
+header{border-bottom:4px solid #e9a319}
+.money{color:var(--text)}
+.btn{border-radius:12px;min-height:46px}
+.btn-primary{background:#146c43;color:#fff}
+.btn-success{background:#e9a319;color:#241800}
+nav button.active{background:#e9a319;color:#241800}
+#stock-tabs button.on{border-bottom-color:#e9a319}
+.card,.table-wrap{border-radius:16px}
+.card h3{color:var(--muted);font-weight:600}
+#dashboard .grid .card:first-child{background:#123d2b;border-color:#123d2b;border-bottom:6px solid #e9a319}
+#dashboard .grid .card:first-child .value{font-size:2.6rem}
+.section-title{margin:1.3rem 0 .6rem}
+input,select,textarea{border-radius:12px;min-height:46px}
+input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(20,108,67,.2)}
+#quick{gap:.5rem}
+#quick .btn{min-height:80px;border-bottom:4px solid #e9a319;font-size:.9rem}
+#cart>strong{color:var(--accent);font-size:1.9rem}
+.badge.ok{color:#146c43}
+.bar-fill{background:#e9a319}
+#fab-btn{background:#e9a319;color:#241800}
+#auth-screen,#login-screen,#lock-screen{background:#123d2b}
+#lock-screen h1,#lock-screen p{color:#fff}
+.auth-card{border:0;border-top:8px solid #e9a319;color:var(--text)}
+#auth-error{color:#b3261e!important}
+.chart-title{margin:1.1rem 0 .5rem;font-size:.95rem}
+.columns{display:flex;align-items:flex-end;gap:4px}
+.columns>div{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center}
+.columns i{width:100%;max-width:40px;min-height:3px;background:#146c43;border-radius:5px 5px 0 0;transform-origin:bottom}
+.columns small{font-size:.6rem;color:var(--muted)}
+.chart-row{margin-bottom:.55rem;font-size:.85rem}
+.chart-row>div:first-child{display:flex;justify-content:space-between;gap:.5rem;margin-bottom:.2rem}
+.chart-row .bar-track{height:12px}
+.rise{animation:rise .4s ease}.grow{animation:grow .4s ease}
+@keyframes rise{from{transform:scaleY(0)}}
+@keyframes grow{from{width:0}}
+.sum-grid{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.sum-tile{border:1px solid var(--border);border-radius:14px;padding:.7rem}
+.sum-tile small{display:block;color:var(--muted)}.sum-tile b{font-size:1.25rem}
+.sum-tile.big{grid-column:1/-1;background:#123d2b;color:#fff;border-bottom:6px solid #e9a319}.sum-tile.big small{color:#fff}.sum-tile.big b{font-size:2.2rem}
+.sum-line{display:flex;justify-content:space-between;gap:.8rem;padding:.4rem 0;border-bottom:1px solid var(--border)}
+details summary{cursor:pointer;padding:.7rem 0;font-weight:700}
+#sell-fab{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(1rem + env(safe-area-inset-bottom));z-index:60;height:60px;padding:0 2.2rem;border:3px solid #fff;border-radius:999px;background:#e9a319;color:#241800;font:800 1.2rem system-ui,sans-serif;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+#sell-fab:active{filter:brightness(1.1)}
+body:has(#sell.active) #sell-fab{display:none}
+@media print{#sell-fab{display:none}}
+</style>
+</head>
+<body>
+
+<div id="lock-screen" role="dialog" aria-modal="true" aria-label="PIN lock">
+  <h1>🍺 Glory Day's</h1>
+  <p>Enter PIN to unlock</p>
+  <input type="password" id="lock-pin" maxlength="6" inputmode="numeric" readonly aria-label="PIN entry" autocomplete="off"/>
+  <div class="pad" id="pin-pad"></div>
+  <p id="lock-error" role="status" aria-live="polite" style="color:#f87171;margin-top:.75rem;min-height:1.2em"></p>
+</div>
+
+
+<div id="login-screen" role="dialog" aria-modal="true" aria-label="Log in">
+  <form class="auth-card" id="login-form">
+    <h1>🍺 Glory Day's</h1>
+    <p class="sub">Choose your name and enter your PIN.</p>
+    <div class="auth-field"><label for="login-user">Name</label><select id="login-user"></select></div>
+    <div class="auth-field"><label for="login-pin">PIN (4–6 digits)</label><input type="password" id="login-pin" inputmode="numeric" maxlength="6" autocomplete="off"/></div>
+    <p id="login-error" role="status" style="color:#f87171;min-height:1.4em"></p>
+    <button class="btn btn-primary btn-block">Log in</button>
+  </form>
+</div>
+
+<div id="auth-screen" role="dialog" aria-modal="true" aria-label="Sign in">
+  <div class="auth-card">
+    <h1>🍺 Glory Day's</h1>
+    <p class="sub">Sign in to sync with your store (version 9)</p>
+    <form id="auth-form">
+      <div class="auth-field"><label for="auth-email">Email</label><input type="email" id="auth-email" autocomplete="email" required placeholder="staff@yourstore.com"/></div>
+      <div class="auth-field"><label for="auth-password">Password</label><input type="password" id="auth-password" autocomplete="current-password" required placeholder="Password"/></div>
+      <p id="auth-error" role="status" aria-live="polite" style="color:#f87171;font-size:.82rem;min-height:1.2em;margin-bottom:.5rem"></p>
+      <button type="submit" class="btn btn-primary btn-block" id="auth-submit">Sign In</button>
+    </form>
+  </div>
+</div>
+
+<header>
+  <div class="header-top">
+    <div style="display:flex;align-items:center;gap:.6rem"><button type="button" id="menu-btn" aria-label="Menu" aria-controls="nav">☰</button><h1>Glory Day's</h1></div>
+    <div class="badges">
+      <span class="pill">ZMW</span>
+      <span class="pill offline" id="sync-status">Local</span>
+      <button type="button" class="pill" id="shift-status" aria-controls="shift-drop">Shift closed</button>
+      <span class="pill user" id="user-badge" style="display:none"></span>
+    </div>
+  </div>
+  <div id="shift-drop" hidden><div class="card" id="shift-panel"></div></div>
+  <nav id="nav">
+    <button class="nav-btn active" data-view="dashboard">Home</button>
+    <button class="nav-btn" data-view="inventory">Stock</button>
+    <button class="nav-btn" data-view="sell">Sell</button>
+    <button class="nav-btn" data-view="sales">Sales</button>
+    <button class="nav-btn" data-view="purchases">Buy</button>
+    <button class="nav-btn" data-view="credit">Credit</button>
+    <button class="nav-btn" data-view="expenses">Expenses</button>
+    <button class="nav-btn" data-view="reports">Reports</button>
+    <button class="nav-btn" data-view="settings">Settings</button>
+  </nav>
+</header>
+
+<main>
+<!-- DASHBOARD -->
+<section id="dashboard" class="view active">
+  <div id="low-stock-banner"></div>
+  <div id="shift-banner"></div>
+  <div class="grid grid-4" style="margin-bottom:1rem">
+    <div class="card"><h3>Sales Today</h3><div class="value money" id="dash-sales-today">K 0.00</div></div>
+    <div class="card"><h3>Profit Today</h3><div class="value profit" id="dash-profit-today">K 0.00</div></div>
+    <div class="card"><h3>Sales Month</h3><div class="value money" id="dash-sales-month">K 0.00</div></div>
+    <div class="card"><h3>Profit Month</h3><div class="value profit" id="dash-profit-month">K 0.00</div></div>
+    <div class="card"><h3>Expenses Today</h3><div class="value danger" id="dash-exp-today">K 0.00</div></div>
+    <div class="card"><h3>Net Today</h3><div class="value" id="dash-net-today">K 0.00</div></div>
+    <div class="card"><h3>Credit Owed</h3><div class="value warn" id="dash-credit">K 0.00</div></div>
+    <div class="card"><h3>Low Stock</h3><div class="value warn" id="dash-low">0</div></div>
+    <div class="card"><h3>Out of Stock</h3><div class="value danger" id="dash-out">0</div></div>
+    <div class="card"><h3>Thin Margin (&lt;15%)</h3><div class="value warn" id="dash-thin">0</div></div>
+  </div>
+  <div class="section-title"><span>Best Sellers (30 days)</span></div>
+  <div class="card" id="best-sellers" style="margin-bottom:1rem"></div>
+  <div class="section-title"><span>Recent Sales</span><button class="btn btn-primary btn-sm" data-action="go-sell">+ Sell</button></div>
+  <div class="table-wrap"><table><thead><tr><th>Date</th><th>Product</th><th>Qty</th><th>Total</th><th>By</th></tr></thead><tbody id="dash-recent-sales"></tbody></table></div>
+</section>
+
+<!-- INVENTORY -->
+<section id="inventory" class="view">
+  <div id="stock-tabs"><button data-f="all" class="on">Items</button><button data-f="low">Low stock</button><button data-f="out">Out of stock</button></div>
+  <div class="section-title"><span>Inventory</span><button class="btn btn-primary owner-only" data-action="open-product-modal">+ Add</button></div>
+  <div class="filters">
+    <div><label for="inv-search">Search</label><input type="search" id="inv-search" placeholder="Product, SKU or barcode…"/></div>
+    <div><label for="inv-filter">Show</label><select id="inv-filter"><option value="all">All products</option><option value="low">Low stock</option><option value="out">Out of stock</option><option value="thin">Thin margin</option></select></div>
+  </div>
+  <div class="table-wrap"><table><thead><tr><th>Product</th><th>Stock</th><th>Sell / Cost</th><th>Status</th><th></th></tr></thead><tbody id="inventory-body"></tbody></table></div>
+</section>
+
+<!-- SELL -->
+<section id="sell" class="view">
+  <div class="section-title"><span>Quick Sell</span></div>
+  <div id="sell-shift-warn"></div>
+  <div class="card">
+    <div class="search-box"><input type="search" id="sell-search" placeholder="Search product or scan barcode…" aria-label="Search products"/></div>
+    <button type="button" class="btn btn-ghost btn-block" style="margin-bottom:.7rem" onclick="scanBarcode()">📷 Scan barcode</button>
+    <div id="quick" class="row-actions" style="margin-bottom:.7rem"></div>
+    <div class="form-row">
+      <div><label for="sell-product">Product</label><select id="sell-product"></select></div>
+      <div><label for="sell-qty">Quantity (bottles)</label><input type="number" id="sell-qty" min="1" step="1" value="1" inputmode="numeric"/></div>
+    </div>
+    <div class="form-row">
+      <div><label for="sell-payment">Payment</label><select id="sell-payment"><option>Cash</option><option>Mobile Money</option><option>Card</option><option>Transfer</option><option>Credit</option><option value="Split">Split: cash + mobile money</option></select></div>
+      <div><label for="sell-by">Sold By *</label><select id="sell-by"></select></div>
+    </div>
+    <div id="credit-customer-row" style="display:none;margin-bottom:.7rem"><label for="sell-customer">Customer (credit)</label><select id="sell-customer"></select></div>
+    <div class="profit-box" id="sell-preview">Select a product</div>
+    <button class="btn btn-primary btn-block" style="margin-top:.6rem" onclick="addToCart()">+ Add to cart</button>
+    <div class="row-actions" style="margin-top:.5rem"><button class="btn btn-ghost" onclick="holdCart()">Hold cart</button><button class="btn btn-ghost" onclick="heldCarts()">Held carts</button><button class="btn btn-ghost" onclick="returnEmpties()">Return empties</button></div>
+    <div id="cart" style="margin:.7rem 0"></div>
+    <div id="cash-row"><label for="cash-given">Amount received (K)</label><input type="number" id="cash-given" min="0" step="0.01" inputmode="decimal" oninput="renderCart()"/></div>
+    <div id="pay-bar" style="margin-top:.9rem"><button class="btn btn-success btn-block" style="font-size:1rem;padding:.9rem" data-action="complete-sale">✓ Complete Sale</button></div>
+  </div>
+</section>
+
+<!-- SALES -->
+<section id="sales" class="view">
+  <div class="section-title"><span>Sales History</span><button class="btn btn-ghost btn-sm" data-action="export-sales">Export CSV</button></div>
+  <div class="filters">
+    <div><label for="sales-from">From</label><input type="date" id="sales-from"/></div>
+    <div><label for="sales-to">To</label><input type="date" id="sales-to"/></div>
+    <div><label for="sales-payment">Payment</label><select id="sales-payment"><option value="">All</option><option>Cash</option><option>Mobile Money</option><option>Card</option><option>Transfer</option><option>Credit</option></select></div>
+    <div><label for="sales-search">Search</label><input type="search" id="sales-search" placeholder="Product or staff…"/></div>
+  </div>
+  <p class="muted-sm" id="sales-count" style="margin-bottom:.5rem"></p>
+  <div class="table-wrap"><table><thead><tr><th>Date</th><th>Product</th><th>Qty</th><th>Total</th><th>Profit</th><th>Pay</th><th>By</th><th></th></tr></thead><tbody id="sales-body"></tbody></table></div>
+  <div style="margin-top:.75rem;text-align:center"><button class="btn btn-ghost" id="sales-more" data-action="load-more-sales" style="display:none">Load more</button></div>
+</section>
+
+<!-- PURCHASES -->
+<section id="purchases" class="view">
+  <div class="section-title"><span>Purchases</span><button class="btn btn-primary owner-only" data-action="open-purchase-modal">+ Stock In</button></div>
+  <div class="table-wrap"><table><thead><tr><th>Date</th><th>Product</th><th>Boxes</th><th>Bottles</th><th>Box cost</th><th>Total</th><th>Supplier</th></tr></thead><tbody id="purchases-body"></tbody></table></div>
+  <div class="card owner-only" style="margin-top:1rem"><h3>Stock adjustment</h3>
+    <div class="form-row"><div><label for="adj-product">Product</label><select id="adj-product"></select></div>
+    <div><label for="adj-qty">Bottles (-2 removes 2)</label><input type="number" id="adj-qty" step="1"/></div>
+    <div><label for="adj-reason">Reason</label><select id="adj-reason"><option>Breakage</option><option>Free drink</option><option>Missing</option><option>Count correction</option></select></div></div>
+    <button class="btn btn-amber" onclick="adjustStock()">Save adjustment</button></div>
+</section>
+
+<!-- CREDIT -->
+<section id="credit" class="view">
+  <div class="section-title"><span>Customer Credit</span><button class="btn btn-primary" data-action="open-customer-modal">+ Customer</button></div>
+  <div class="table-wrap" style="margin-bottom:1rem"><table><thead><tr><th>Customer</th><th>Phone</th><th>Balance</th><th></th></tr></thead><tbody id="customers-body"></tbody></table></div>
+  <div class="section-title"><span>Record a payment</span></div>
+  <div class="card" style="margin-bottom:1rem">
+    <div class="form-row">
+      <div><label for="pay-customer">Customer</label><select id="pay-customer"></select></div>
+      <div><label for="pay-amount">Amount (K)</label><input type="number" id="pay-amount" step="0.01" min="0" inputmode="decimal"/></div>
+    </div>
+    <div class="form-row">
+      <div><label for="pay-method">Method</label><select id="pay-method"><option>Cash</option><option>Mobile Money</option><option>Card</option><option>Transfer</option></select></div>
+      <div><label for="pay-by">Received by</label><select id="pay-by"></select></div>
+    </div>
+    <button class="btn btn-success" data-action="record-payment">Record Payment</button>
+  </div>
+  <div class="section-title"><span>Payment history</span></div>
+  <div class="table-wrap"><table><thead><tr><th>Date</th><th>Customer</th><th>Amount</th><th>Method</th><th>By</th></tr></thead><tbody id="payments-body"></tbody></table></div>
+</section>
+
+<!-- EXPENSES -->
+<section id="expenses" class="view">
+  <div class="section-title"><span>Expenses</span><button class="btn btn-primary" data-action="open-expense-modal">+ Expense</button></div>
+  <div class="table-wrap"><table><thead><tr><th>Date</th><th>Category</th><th>Note</th><th>Amount</th><th>From</th><th>By</th></tr></thead><tbody id="expenses-body"></tbody></table></div>
+</section>
+
+<!-- REPORTS -->
+<section id="reports" class="view">
+  <div class="section-title"><span>Report</span></div>
+  <div class="card" style="margin-bottom:1rem">
+    <div class="filters">
+      <div><label for="report-from">From</label><input type="date" id="report-from"/></div>
+      <div><label for="report-to">To</label><input type="date" id="report-to"/></div>
+    </div>
+    <div id="daily-report"></div>
+    <p class="muted-sm">With cloud sync, screens show the last 90 days. Export JSON includes everything.</p>
+    <div class="row-actions owner-only" style="margin-top:.7rem"><button class="btn btn-primary" onclick="openCount()">Stock count</button><button class="btn btn-ghost" onclick="dailySummary()">Daily summary</button><button class="btn btn-ghost" onclick="reorderList()">Reorder list</button><button class="btn btn-ghost" onclick="supplierBalances()">Supplier balances</button><button class="btn btn-ghost" onclick="profitRanking()">Best and slow sellers</button></div>
+  </div>
+  <div class="section-title"><span>Recent shifts</span></div>
+  <div id="shift-history"></div>
+</section>
+
+<!-- SETTINGS -->
+<section id="settings" class="view">
+  <div class="section-title"><span>Settings</span></div>
+  <div class="card" style="margin-bottom:.85rem"><h3>Change my password</h3>
+    <div class="form-row">
+      <div><label for="pw-cur">Current PIN or password</label><input type="password" id="pw-cur" autocomplete="current-password"/></div>
+      <div><label for="pw-new">New</label><input type="password" id="pw-new" autocomplete="new-password"/></div>
+      <div><label for="pw-confirm">Repeat new</label><input type="password" id="pw-confirm" autocomplete="new-password"/></div>
+    </div>
+    <button class="btn btn-primary" onclick="changePassword()">Change password</button></div>
+  <div class="card" style="margin-bottom:.85rem">
+    <h3 style="color:var(--text);font-size:.9rem;margin-bottom:.5rem">Staff</h3>
+    <div class="form-row">
+      <div><label for="staff-name">New staff name</label><input type="text" id="staff-name" placeholder="Name"/></div>
+      <div style="display:flex;align-items:flex-end"><button class="btn btn-primary btn-block" data-action="add-staff">Add</button></div>
+    </div>
+    <div id="staff-list"></div>
+  </div>
+  <div class="card" style="margin-bottom:.85rem">
+    <h3 style="color:var(--text);font-size:.9rem;margin-bottom:.5rem">PIN Lock</h3>
+    <div class="form-row">
+      <div><label for="cur-pin">Current PIN</label><input type="password" id="cur-pin" inputmode="numeric" maxlength="6" placeholder="If one is set" autocomplete="off"/></div>
+      <div><label for="new-pin">New PIN (4–6 digits)</label><input type="password" id="new-pin" inputmode="numeric" maxlength="6" placeholder="e.g. 1234" autocomplete="off"/></div>
+    </div>
+    <div style="display:flex;gap:.4rem;flex-wrap:wrap">
+      <button class="btn btn-primary" data-action="set-pin">Set PIN</button>
+      <button class="btn btn-ghost" data-action="clear-pin">Remove PIN</button>
+    </div>
+  </div>
+  <div class="card" style="margin-bottom:.85rem" id="account-card">
+    <h3 style="color:var(--text);font-size:.9rem;margin-bottom:.5rem">Account</h3>
+    <p id="account-info" style="font-size:.85rem;color:var(--muted);margin-bottom:.6rem">Local mode (no cloud account signed in).</p>
+    <div style="display:flex;gap:.4rem;flex-wrap:wrap">
+      <button class="btn btn-primary btn-sm" id="btn-show-login" data-action="show-login" style="display:none">Sign In</button>
+      <button class="btn btn-danger btn-sm" id="btn-sign-out" data-action="sign-out" style="display:none">Sign Out</button>
+    </div>
+  </div>
+  <div class="card" style="margin-bottom:.85rem">
+    <h3 style="color:var(--text);font-size:.9rem;margin-bottom:.5rem">Cloud Sync (Firebase Auth + Subcollections)</h3>
+    <div style="margin-bottom:.55rem">
+      <label for="store-id-input">Store ID</label>
+      <input type="text" id="store-id-input" placeholder="gloryDays" value="gloryDays"/>
+    </div>
+    <textarea id="firebase-config" rows="7" placeholder='Paste full firebaseConfig object here:
+{
+  apiKey: "...",
+  authDomain: "...",
+  projectId: "...",
+  ...
+}'></textarea>
+    <div style="display:flex;gap:.4rem;margin-top:.6rem;flex-wrap:wrap">
+      <button class="btn btn-primary" data-action="save-fb">Connect & Enable Sync</button>
+      <button class="btn btn-success" data-action="sync-now">Sync Now</button>
+      <button class="btn btn-amber owner-only" data-action="upload-local-to-cloud">Upload Local Data to Store</button>
+    </div>
+    <p id="firebase-status" style="margin-top:.55rem;font-size:.78rem;color:var(--muted)">Local only — data never leaves this device.</p>
+  </div>
+  <div class="card">
+    <h3 style="color:var(--text);font-size:.9rem;margin-bottom:.5rem">Data</h3>
+    <div style="display:flex;gap:.4rem;flex-wrap:wrap">
+      <button class="btn btn-ghost" data-action="export-all">Export JSON</button>
+      <button class="btn btn-ghost owner-only" data-action="import-all">Import JSON</button>
+      <label class="btn btn-ghost owner-only" style="margin:0">Load price list file<input type="file" accept=".json" style="display:none" onchange="loadPriceFile(this)"/></label>
+      <button class="btn btn-amber" data-action="lock-now">Lock App Now</button>
+      <button class="btn btn-danger owner-only" data-action="reset-data">Reset Local Data</button>
+    </div>
+    <input type="file" id="import-file" accept=".json,application/json" style="display:none"/>
+  </div>
+</section>
+</main>
+
+<button type="button" id="sell-fab" data-action="go-sell">🛒 Sell</button>
+<div id="fab">
+  <div id="fab-menu" hidden>
+    <button class="owner-only" data-action="open-product-modal">Add new item</button>
+    <button class="owner-only" data-action="open-purchase-modal">Stock in</button>
+    <button data-action="open-customer-modal">Add customer</button>
+    <button data-action="open-expense-modal">Add expense</button>
+  </div>
+  <button type="button" id="fab-btn" aria-label="Add new">+</button>
+</div>
+
+<footer>Glory Day's Liquor Store • Offline-first PWA</footer>
+
+<!-- MODALS -->
+<div class="modal-overlay" id="product-modal">
+  <div class="modal">
+    <h2 id="product-modal-title">Add Product</h2>
+    <input type="hidden" id="edit-product-id"/>
+    <div class="form-row">
+      <div><label>Name *</label><input id="p-name" type="text" placeholder="e.g. Castle Lager 750ml"/></div>
+      <div><label>SKU / Barcode</label><input id="p-sku" type="text" placeholder="Optional"/></div>
+    </div>
+    <div class="form-row">
+      <div><label>Bottles per box *</label><input id="p-per-box" type="number" min="1" value="12"/></div>
+      <div><label>Cost per box (K) *</label><input id="p-cost" type="number" step="0.01" min="0"/></div>
+    </div>
+    <div class="form-row">
+      <div><label>Sell price per bottle (K) *</label><input id="p-sell" type="number" step="0.01" min="0"/></div>
+      <div><label>Reorder level (bottles)</label><input id="p-reorder" type="number" min="0" value="24"/></div>
+    </div>
+    <div class="form-row">
+      <div><label>Stock (bottles)</label><input id="p-stock" type="number" min="0" value="0"/></div>
+      <div><label>Next expiry date</label><input id="p-expiry" type="date"/></div>
+    </div>
+    <div class="form-row">
+      <div><label>Promo: bottles</label><input id="p-promo-qty" type="number" min="0"/></div>
+      <div><label>Promo: price for them (K)</label><input id="p-promo-price" type="number" min="0" step="0.01"/></div>
+      <div><label>Bottle deposit (K)</label><input id="p-deposit" type="number" min="0" step="0.01"/></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" data-action="close-modal">Cancel</button>
+      <button class="btn btn-primary" data-action="save-product">Save Product</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="purchase-modal">
+  <div class="modal">
+    <h2>Stock In (Purchase)</h2>
+    <div class="form-row">
+      <div><label>Product *</label><select id="pur-product"></select></div>
+      <div><label>Boxes *</label><input id="pur-boxes" type="number" min="1" value="1"/></div>
+    </div>
+    <div class="form-row">
+      <div><label>Cost per box (K) *</label><input id="pur-cost" type="number" step="0.01" min="0"/></div>
+      <div><label>Supplier</label><input id="pur-supplier" type="text" placeholder="Optional"/></div>
+      <div><label>Paid now (blank = all)</label><input id="pur-paid" type="number" min="0" step="0.01"/></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" data-action="close-modal">Cancel</button>
+      <button class="btn btn-primary" data-action="save-purchase">Add Stock</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="customer-modal">
+  <div class="modal">
+    <h2>Add Customer</h2>
+    <div class="form-row">
+      <div><label>Name *</label><input id="c-name" type="text"/></div>
+      <div><label>Phone</label><input id="c-phone" type="tel"/></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" data-action="close-modal">Cancel</button>
+      <button class="btn btn-primary" data-action="save-customer">Save</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="expense-modal">
+  <div class="modal">
+    <h2>Add Expense</h2>
+    <div class="form-row">
+      <div><label>Category *</label>
+        <select id="e-cat">
+          <option>Rent</option><option>Utilities</option><option>Salaries</option>
+          <option>Transport</option><option>Packaging</option><option>Other</option>
+        </select>
+      </div>
+      <div><label>Amount (K) *</label><input id="e-amount" type="number" step="0.01" min="0"/></div>
+    </div>
+    <div class="form-row">
+      <div><label>Paid from</label>
+        <select id="e-source">
+          <option value="Cash">Cash drawer</option>
+          <option value="Mobile Money">Mobile Money</option>
+          <option value="Card">Card / Bank</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+      <div><label>By</label><select id="e-by"></select></div>
+    </div>
+    <div style="margin-bottom:.55rem"><label>Note</label><input id="e-note" type="text"/></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" data-action="close-modal">Cancel</button>
+      <button class="btn btn-primary" data-action="save-expense">Save Expense</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="receipt-modal">
+  <div class="modal">
+    <div id="receipt-content" class="receipt"></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" data-action="close-modal">Close</button>
+      <button class="btn btn-primary" data-action="share-receipt">Share / Copy</button>
+      <button class="btn btn-success" onclick="window.print()">Print</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+<script>
+// ===================== PWA =====================
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(console.error);
+  });
+}
+
+// ===================== CONFIG =====================
+// Optional: Paste your firebaseConfig here before deploying so staff never
+// have to paste it manually on their phones.
+const DEFAULT_FIREBASE_CONFIG = {
+  apiKey: "AIzaSyDs7BtD09TMnXBdHNUApMqXMfq99cauqbY",
+  authDomain: "glory-day-s.firebaseapp.com",
+  projectId: "glory-day-s",
+  storageBucket: "glory-day-s.firebasestorage.app",
+  messagingSenderId: "638501046730",
+  appId: "1:638501046730:web:c9c03f0f97a12456536733"
+};
+const DEFAULT_STORE_ID = 'gloryDays';
+
+// ===================== DATA LAYER =====================
+const STORE_KEY = 'glorydays_v2';
+const PIN_LOCAL_KEY = 'glorydays_pin_hash';
+let DB = loadDB();
+let firebaseApp = null;
+let auth = null;
+let dbFirestore = null;
+let isCloudEnabled = false;
+let currentUser = null;
+let currentMember = null; // { uid, name, role: 'owner'|'staff', email }
+let cloudUnsubs = [];
+let lastReceiptText = '';
+let checkUser = () => { document.getElementById('auth-error').textContent = 'Password accepted, but the database part of the app did not start. ' + (window.initError || ''); };
+const running = new Map();
+const shared = fn => user => {
+  const key = user?.uid || '';
+  if (!running.has(key)) running.set(key, fn(user).finally(() => running.delete(key)));
+  return running.get(key);
+};
+
+let PRICE_LIST = [];
+
+function defaultData() {
+  return {
+    products: [], sales: [], purchases: [], customers: [],
+    payments: [], expenses: [],
+    staff: [{ id: 's1', name: 'Owner' }],
+    shifts: [], currentShift: null,
+    firebaseConfig: DEFAULT_FIREBASE_CONFIG,
+    storeId: DEFAULT_STORE_ID,
+    lastSync: null, updatedAt: 0
+  };
+}
+
+function loadDB() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (!raw) return defaultData();
+    const parsed = JSON.parse(raw);
+    if (parsed.pin && !localStorage.getItem(PIN_LOCAL_KEY)) {
+      hashPin(String(parsed.pin)).then(h => {
+        if (!localStorage.getItem(PIN_LOCAL_KEY)) localStorage.setItem(PIN_LOCAL_KEY, h);
+      });
+      delete parsed.pin;
+    }
+    const merged = { ...defaultData(), ...parsed };
+    if (!merged.firebaseConfig && DEFAULT_FIREBASE_CONFIG) merged.firebaseConfig = DEFAULT_FIREBASE_CONFIG;
+    if (!merged.storeId) merged.storeId = DEFAULT_STORE_ID;
+    return merged;
+  } catch (e) { return defaultData(); }
+}
+
+function saveLocal() {
+  try {
+    DB.updatedAt = Date.now();
+    const cleanDB = { ...DB };
+    delete cleanDB.pin;
+    localStorage.setItem(STORE_KEY, JSON.stringify(cleanDB));
+    updateSyncStatus();
+  } catch (e) { showToast('Storage error', true); }
+}
+
+function isOwner() {
+  return (DB.firebaseConfig ? currentMember : localUser)?.role === 'owner';
+}
+function isCloudActive() {
+  return !!(isCloudEnabled && dbFirestore && currentUser && currentMember);
+}
+function storeRef() {
+  return dbFirestore.collection('stores').doc(DB.storeId || DEFAULT_STORE_ID);
+}
+function colRef(name) {
+  return storeRef().collection(name);
+}
+
+function applyRoleUI() {
+  document.body.classList.toggle('staff', !isOwner());
+  if (localUser && !isCloudEnabled) setTimeout(() => { const b = document.getElementById('user-badge'); b.style.display = 'inline-block'; b.textContent = `${localUser.name} · Log out`; });
+  document.querySelectorAll('.owner-only').forEach(el => {
+    el.classList.toggle('hidden-role', !isOwner());
+  });
+  const badge = document.getElementById('user-badge');
+  const info = document.getElementById('account-info');
+  const btnIn = document.getElementById('btn-show-login');
+  const btnOut = document.getElementById('btn-sign-out');
+  if (currentUser && currentMember) {
+    badge.style.display = 'inline-block';
+    badge.textContent = `${currentMember.name || currentUser.email} (${currentMember.role})`;
+    info.innerHTML = `Signed in as <strong>${esc(currentMember.name || currentUser.email)}</strong> · Role: <strong>${esc(currentMember.role)}</strong> · Store: <code>${esc(DB.storeId)}</code>`;
+    btnIn.style.display = 'none';
+    btnOut.style.display = 'inline-flex';
+  } else if (isCloudEnabled) {
+    badge.style.display = 'none';
+    info.textContent = 'Not signed in — currently in offline/local view.';
+    btnIn.style.display = 'inline-flex';
+    btnOut.style.display = 'none';
+  } else {
+    badge.style.display = 'none';
+    info.textContent = 'Local mode (no cloud account signed in).';
+    btnIn.style.display = 'none';
+    btnOut.style.display = 'none';
+  }
+}
+
+function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+function round2(n) { return Math.round((Number(n) || 0) * 100) / 100; }
+function money(n) { return 'K ' + round2(n).toLocaleString('en-ZM', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+
+function localDateStr(input = new Date()) {
+  const d = input instanceof Date ? input : new Date(input);
+  if (isNaN(d.getTime())) return '';
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+function todayStr() { return localDateStr(new Date()); }
+function monthStart() {
+  const d = new Date();
+  return localDateStr(new Date(d.getFullYear(), d.getMonth(), 1));
+}
+function esc(str) {
+  return String(str ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+async function hashPin(pin) {
+  const str = 'gd-pos-v1:' + pin;
+  if (window.crypto && crypto.subtle) {
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+  }
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return 'fnv:' + (h >>> 0).toString(16);
+}
+
+// ===================== TOAST & UI =====================
+let toastTimer = null;
+function showToast(msg, isError = false) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = isError ? 'show error' : 'show';
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+}
+function closeAllModals() {
+  document.querySelectorAll('.modal-overlay').forEach(m => m.classList.remove('open'));
+}
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+
+document.querySelectorAll('.modal-overlay').forEach(el => {
+  el.addEventListener('click', e => {
+    if (e.target === el) el.classList.remove('open');
+  });
+});
+
+// ===================== NAVIGATION =====================
+document.getElementById('nav').addEventListener('click', e => {
+  const btn = e.target.closest('.nav-btn');
+  if (!btn) return;
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById(btn.dataset.view).classList.add('active');
+  refreshView(btn.dataset.view);
+});
+
+document.body.addEventListener('click', e => {
+  const receiptBtn = e.target.closest('[data-receipt-id]');
+  if (receiptBtn) {
+    const sale = DB.sales.find(s => s.id === receiptBtn.dataset.receiptId);
+    if (sale) showReceipt(sale);
+    return;
+  }
+  const action = e.target.closest('[data-action]')?.dataset.action;
+  if (!action) return;
+  const map = {
+    'go-sell': () => document.querySelector('[data-view="sell"]').click(),
+    'open-product-modal': () => { if (!isOwner()) return showToast('Owner access required', true); resetProductForm(); openModal('product-modal'); },
+    'open-purchase-modal': () => { if (!isOwner()) return showToast('Owner access required', true); fillProductSelects(); openModal('purchase-modal'); },
+    'open-customer-modal': () => openModal('customer-modal'),
+    'open-expense-modal': () => { fillStaffSelects(); openModal('expense-modal'); },
+    'close-modal': closeAllModals,
+    'save-product': saveProduct,
+    'save-purchase': savePurchase,
+    'save-customer': saveCustomer,
+    'save-expense': saveExpense,
+    'complete-sale': completeSale,
+    'record-payment': recordPayment,
+    'share-receipt': shareReceipt,
+    'add-staff': addStaff,
+    'set-pin': setPin,
+    'clear-pin': clearPin,
+    'lock-now': lockAppNow,
+    'save-fb': saveFirebase,
+    'clear-fb': clearFirebase,
+    'sync-now': syncNow,
+    'upload-local-to-cloud': uploadLocalToCloud,
+    'show-login': () => document.getElementById('auth-screen').classList.add('open'),
+    'use-local-mode': () => {
+      if (DB.lastSync) return showToast('This store uses cloud sync: sign in', true);
+      DB.firebaseConfig = null; saveLocal(); location.reload();
+    },
+    'sign-out': signOutUser,
+    'export-sales': exportSalesCSV,
+    'export-all': exportAllData,
+    'import-all': () => { if (!isOwner()) return showToast('Owner access required', true); document.getElementById('import-file').click(); },
+    'load-starters': loadStarterProducts,
+    'reset-data': resetAllData,
+    'load-more-sales': () => { salesPage++; renderSales(); }
+  };
+  if (map[action]) map[action]();
+});
+
+document.getElementById('import-file').addEventListener('change', importAllData);
+window.addEventListener('online', updateSyncStatus);
+window.addEventListener('offline', updateSyncStatus);
+
+// ===================== AUTH =====================
+document.getElementById('auth-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (!auth) return showToast('Firebase not configured', true);
+  const email = document.getElementById('auth-email').value.trim();
+  const pw = document.getElementById('auth-password').value;
+  const errEl = document.getElementById('auth-error');
+  const btn = document.getElementById('auth-submit');
+  errEl.textContent = '';
+  btn.disabled = true;
+  btn.textContent = 'Signing in…';
+  try {
+    const cred = await auth.signInWithEmailAndPassword(email, pw);
+    errEl.textContent = 'Password accepted. Checking your staff record…';
+    checkUser(cred.user);
+    document.getElementById('auth-password').value = '';
+  } catch (err) {
+    errEl.textContent = err.message || 'Sign-in failed';
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Sign In';
+  }
+});
+
+async function signOutUser() {
+  stopCloudListeners();
+  currentMember = null;
+  if (auth) await auth.signOut();
+  applyRoleUI();
+  updateSyncStatus();
+  showToast('Signed out');
+}
+
+function stopCloudListeners() {
+  cloudUnsubs.forEach(fn => { try { fn(); } catch (e) {} });
+  cloudUnsubs = [];
+}
+
+function startCloudListeners() {
+  stopCloudListeners();
+  if (!isCloudActive()) return;
+
+  const listen = (name, handler) => {
+    const since = new Date(Date.now() - 90 * 864e5).toISOString();
+    const ref = ['sales','purchases','payments','expenses'].includes(name) ? colRef(name).where('date', '>=', since) : colRef(name);
+    const unsub = ref.onSnapshot(snap => {
+      handler(snap.docs.map(d => ({ id: d.id, ...d.data() })));
+      DB.lastSync = new Date().toISOString();
+      saveLocal();
+      const active = document.querySelector('.nav-btn.active')?.dataset.view || 'dashboard';
+      refreshView(active);
+    }, err => {
+      console.error(`Listener error (${name}):`, err);
+      if (err.code === 'permission-denied') {
+        showToast(`Permission denied on ${name}`, true);
+      }
+    });
+    cloudUnsubs.push(unsub);
+  };
+
+  listen('products', docs => {
+    DB.products = docs.sort((a, b) => (a.name || '').localeCompare(b.name || ''));
+    fillProductSelects();
+  });
+  listen('sales', docs => {
+    DB.sales = docs.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+  });
+  listen('purchases', docs => {
+    DB.purchases = docs.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+  });
+  listen('customers', docs => {
+    DB.customers = docs.sort((a, b) => (a.name || '').localeCompare(b.name || ''));
+    fillCustomerSelects();
+  });
+  listen('payments', docs => {
+    DB.payments = docs.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+  });
+  listen('expenses', docs => {
+    DB.expenses = docs.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+  });
+  listen('shifts', docs => {
+    const sorted = docs.sort((a, b) => (b.openedAt || '').localeCompare(a.openedAt || ''));
+    DB.currentShift = sorted.find(s => s.open) || null;
+    DB.shifts = sorted.filter(s => !s.open);
+    updateShiftUI();
+  });
+  listen('members', docs => {
+    DB.staff = docs.filter(m => m.active !== false).map(m => ({ id: m.id, name: m.name || m.email || 'Staff', role: m.role || 'staff', email: m.email || '' }));
+    if (!DB.staff.length) DB.staff = [{ id: currentUser.uid, name: currentMember?.name || 'Owner', role: currentMember?.role || 'owner' }];
+    fillStaffSelects();
+  });
+}
+
+// ===================== STAFF LOGIN (local mode) & SHIFT MENU =====================
+let localUser = null;
+function seedAccounts() {
+  if (DB.accountsSeeded) return;
+  const admins = [['Owner 1', 'owner'], ['Owner 2', 'owner'], ['Staff 1', 'staff']];
+  const names = admins.map(a => a[0].toLowerCase());
+  const others = DB.staff.filter(u => u.name !== 'Owner' && !names.includes(u.name.toLowerCase())).map(u => ({ ...u, role: 'staff' }));
+  DB.staff = [...admins.map(([name, role]) => ({ id: 'u-' + name.toLowerCase(), name, role })), ...others];
+  DB.accountsSeeded = true;
+  saveLocal();
+}
+async function changePassword() {
+  const val = id => document.getElementById(id).value;
+  const cur = val('pw-cur'), neu = val('pw-new');
+  if (neu !== val('pw-confirm')) return showToast('New passwords do not match', true);
+  if (isCloudEnabled) {
+    if (!currentUser) return showToast('Sign in first', true);
+    if (neu.length < 6) return showToast('Use at least 6 characters', true);
+    try {
+      await currentUser.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(currentUser.email, cur));
+      await currentUser.updatePassword(neu);
+    } catch (e) { return showToast('Could not change password: ' + e.message, true); }
+  } else {
+    const u = DB.staff.find(x => x.id === localUser?.id);
+    if (!u) return showToast('Log in first', true);
+    if (u.pinHash ? (await hashPin(cur)) !== u.pinHash : cur !== '1234') return showToast('Current PIN is wrong', true);
+    if (!/^\d{4,6}$/.test(neu) || neu === '1234') return showToast('Use 4 to 6 digits, not 1234', true);
+    u.pinHash = await hashPin(neu);
+    saveLocal();
+  }
+  ['pw-cur', 'pw-new', 'pw-confirm'].forEach(id => document.getElementById(id).value = '');
+  showToast('Password changed');
+}
+function resetPin(id) {
+  const u = DB.staff.find(x => x.id === id);
+  if (!isOwner() || !u || !confirm(`Reset ${u.name}'s PIN to 1234?`)) return;
+  delete u.pinHash;
+  saveLocal();
+  showToast('PIN reset to 1234');
+}
+function showLogin() {
+  localUser = null;
+  seedAccounts();
+  ['pw-cur', 'pw-new', 'pw-confirm'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('login-user').innerHTML = DB.staff.map(u => `<option value="${esc(u.id)}">${esc(u.name)}</option>`).join('');
+  document.getElementById('login-pin').value = '';
+  document.getElementById('shift-drop').hidden = true;
+  document.getElementById('login-screen').classList.add('open');
+}
+document.getElementById('login-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const u = DB.staff.find(x => x.id === document.getElementById('login-user').value);
+  const pin = document.getElementById('login-pin').value;
+  const err = document.getElementById('login-error');
+  if (!u || !/^\d{4,6}$/.test(pin)) return err.textContent = 'Enter a PIN of 4 to 6 digits';
+  const hash = await hashPin(pin);
+  if (u.pinHash ? u.pinHash !== hash : pin !== '1234') return err.textContent = 'Wrong PIN';
+  if (!u.pinHash) {
+    const neu = prompt('First login: choose a new PIN (4 to 6 digits, not 1234)');
+    if (!/^\d{4,6}$/.test(neu || '') || neu === '1234') return err.textContent = 'You must choose a new PIN';
+    u.pinHash = await hashPin(neu);
+    saveLocal();
+  }
+  localUser = u;
+  err.textContent = '';
+  document.getElementById('login-screen').classList.remove('open');
+  cart = [];
+  applyRoleUI(); fillStaffSelects(); updateShiftUI();
+  document.querySelector('[data-view="sell"]').click();
+  const badge = document.getElementById('user-badge');
+  badge.style.display = 'inline-block';
+  badge.textContent = `${u.name} · Log out`;
+});
+document.getElementById('user-badge').addEventListener('click', () => {
+  if (!confirm('Log out?')) return;
+  if (isCloudEnabled) signOutUser(); else showLogin();
+});
+document.getElementById('shift-status').addEventListener('click', () => {
+  const d = document.getElementById('shift-drop');
+  d.hidden = !d.hidden;
+  if (!d.hidden) updateShiftUI();
+});
+document.addEventListener('click', e => {
+  if (!e.composedPath().some(el => el.id === 'shift-drop' || el.id === 'shift-status')) document.getElementById('shift-drop').hidden = true;
+});
+
+// ===================== MENU, STOCK TABS, + BUTTON =====================
+document.addEventListener('click', e => {
+  const path = e.composedPath(), has = id => path.some(el => el.id === id);
+  if (has('menu-btn')) document.body.classList.toggle('menu-open');
+  else if (e.target.closest('.nav-btn') || !has('nav')) document.body.classList.remove('menu-open');
+  const menu = document.getElementById('fab-menu');
+  menu.hidden = has('fab-btn') ? !menu.hidden : true;
+  const tab = e.target.closest('#stock-tabs button');
+  if (tab) {
+    document.getElementById('inv-filter').value = tab.dataset.f;
+    document.querySelectorAll('#stock-tabs button').forEach(b => b.classList.toggle('on', b === tab));
+    renderInventory();
+  }
+});
+
+// ===================== PIN LOCK =====================
+function checkLock() {
+  if (!isCloudEnabled && localStorage.getItem(PIN_LOCAL_KEY)) {
+    document.getElementById('lock-screen').classList.add('open');
+    buildPinPad();
+  }
+}
+function lockAppNow() {
+  if (!localStorage.getItem(PIN_LOCAL_KEY)) return showToast('Set a PIN first', true);
+  pinBuffer = '';
+  document.getElementById('lock-pin').value = '';
+  document.getElementById('lock-error').textContent = '';
+  document.getElementById('lock-screen').classList.add('open');
+  buildPinPad();
+}
+function buildPinPad() {
+  const pad = document.getElementById('pin-pad');
+  pad.innerHTML = '';
+  [1,2,3,4,5,6,7,8,9,'C',0,'✓'].forEach(k => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = k;
+    b.onclick = () => handlePinKey(k);
+    pad.appendChild(b);
+  });
+}
+let pinBuffer = '';
+async function handlePinKey(k) {
+  const input = document.getElementById('lock-pin');
+  const err = document.getElementById('lock-error');
+  err.textContent = '';
+  if (k === 'C') { pinBuffer = ''; input.value = ''; return; }
+  if (k === '✓') {
+    const savedHash = localStorage.getItem(PIN_LOCAL_KEY);
+    const enteredHash = await hashPin(pinBuffer);
+    if (!savedHash || enteredHash === savedHash) {
+      document.getElementById('lock-screen').classList.remove('open');
+      pinBuffer = ''; input.value = '';
+    } else {
+      err.textContent = 'Wrong PIN';
+      pinBuffer = ''; input.value = '';
+    }
+    return;
+  }
+  if (pinBuffer.length < 6) {
+    pinBuffer += String(k);
+    input.value = '•'.repeat(pinBuffer.length);
+  }
+}
+
+// ===================== PRODUCTS =====================
+function resetProductForm() {
+  document.getElementById('edit-product-id').value = '';
+  document.getElementById('product-modal-title').textContent = 'Add Product';
+  ['p-name','p-sku','p-cost','p-sell','p-expiry','p-promo-qty','p-promo-price','p-deposit'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('p-per-box').value = 12;
+  document.getElementById('p-reorder').value = 24;
+  document.getElementById('p-stock').value = 0;
+  document.getElementById('p-stock').disabled = false;
+}
+async function saveProduct() {
+  if (!isOwner()) return showToast('Owner access required', true);
+  const editId = document.getElementById('edit-product-id').value;
+  const name = document.getElementById('p-name').value.trim();
+  const sku = document.getElementById('p-sku').value.trim();
+  const perBox = +document.getElementById('p-per-box').value;
+  const cost = round2(+document.getElementById('p-cost').value);
+  const sell = round2(+document.getElementById('p-sell').value);
+  const reorder = Math.max(0, parseInt(document.getElementById('p-reorder').value, 10) || 0);
+  const stock = Math.max(0, parseInt(document.getElementById('p-stock').value, 10) || 0);
+  if (!name || !perBox || perBox < 1 || cost < 0 || sell <= 0) return showToast('Please fill required fields', true);
+
+  const id = editId || uid();
+  const data = { id, name, sku, perBox, costBox: cost, sellBottle: sell, reorder, expiry: document.getElementById('p-expiry').value,
+    promoQty: +document.getElementById('p-promo-qty').value || 0, promoPrice: +document.getElementById('p-promo-price').value || 0, deposit: +document.getElementById('p-deposit').value || 0 };
+  if (!editId) data.stock = stock;
+
+  if (isCloudActive()) {
+    colRef('products').doc(id).set(data, { merge: true }).catch(e => showToast('Cloud save failed: ' + e.message, true));
+  } else {
+    if (editId) {
+      const p = DB.products.find(x => x.id === editId);
+      if (p) Object.assign(p, data);
+    } else {
+      DB.products.push(data);
+    }
+    saveLocal();
+    renderInventory();
+    fillProductSelects();
+    refreshDashboard();
+  }
+  closeAllModals();
+  showToast('Product saved');
+}
+function editProduct(id) {
+  if (!isOwner()) return showToast('Owner access required', true);
+  const p = DB.products.find(x => x.id === id);
+  if (!p) return;
+  document.getElementById('edit-product-id').value = p.id;
+  document.getElementById('product-modal-title').textContent = 'Edit Product';
+  document.getElementById('p-name').value = p.name;
+  document.getElementById('p-sku').value = p.sku || '';
+  document.getElementById('p-per-box').value = p.perBox;
+  document.getElementById('p-cost').value = p.costBox;
+  document.getElementById('p-sell').value = p.sellBottle;
+  document.getElementById('p-reorder').value = p.reorder;
+  document.getElementById('p-stock').value = p.stock;
+  document.getElementById('p-stock').disabled = true;
+  [['expiry','expiry'],['promo-qty','promoQty'],['promo-price','promoPrice'],['deposit','deposit']].forEach(([i, k]) => document.getElementById('p-' + i).value = p[k] || '');
+  openModal('product-modal');
+}
+async function deleteProduct(id) {
+  if (!isOwner()) return showToast('Owner access required', true);
+  if (!confirm('Delete this product?')) return;
+  if (isCloudActive()) {
+    colRef('products').doc(id).delete().catch(e => showToast('Delete failed: ' + e.message, true));
+  } else {
+    DB.products = DB.products.filter(p => p.id !== id);
+    saveLocal();
+    renderInventory();
+    fillProductSelects();
+    updateSellPreview();
+    refreshDashboard();
+  }
+  showToast('Product deleted');
+}
+async function loadPriceFile(input) {
+  try {
+    const list = JSON.parse(await input.files[0].text());
+    if (!Array.isArray(list) || !list.every(x => x.name && x.perBox > 0 && x.costBox >= 0 && x.sellBottle > 0)) throw new Error();
+    PRICE_LIST = list;
+    await loadStarterProducts();
+  } catch (e) { showToast('That is not a price list file', true); }
+  input.value = '';
+}
+async function loadStarterProducts(auto) {
+  if (!PRICE_LIST.length) return;
+  if (auto !== true && (!isOwner() || !confirm('Add the price list? Matching products get the new prices; stock counts stay.'))) return;
+  const base = n => n.toLowerCase().replace(/\s*\d+\s*ml$/, '').trim();
+  const changed = PRICE_LIST.map((item, n) => {
+    const old = DB.products.find(p => p.name.toLowerCase() === item.name.toLowerCase())
+      || DB.products.find(p => p.name.toLowerCase() === base(item.name));
+    return old ? { ...old, ...item } : { id: 'pl-' + n, sku: '', stock: 0, reorder: item.perBox, ...item };
+  });
+  if (isCloudActive()) {
+    const batch = dbFirestore.batch();
+    changed.forEach(p => {
+      const data = { ...p };
+      if (DB.products.some(x => x.id === p.id)) delete data.stock;
+      batch.set(colRef('products').doc(p.id), data, { merge: true });
+    });
+    batch.commit().catch(e => showToast('Price list rejected: ' + e.message, true));
+  } else {
+    changed.forEach(p => {
+      const i = DB.products.findIndex(x => x.id === p.id);
+      if (i < 0) DB.products.push(p); else DB.products[i] = p;
+    });
+    DB.priceListAdded = true;
+    saveLocal();
+    renderInventory();
+    fillProductSelects();
+    refreshDashboard();
+  }
+  showToast('Price list added');
+}
+function marginPct(p) {
+  if (!p.sellBottle || p.sellBottle <= 0 || !p.perBox || p.perBox <= 0) return 0;
+  const costPer = p.costBox / p.perBox;
+  if (costPer <= 0) return 100;
+  return ((p.sellBottle - costPer) / p.sellBottle) * 100;
+}
+function renderInventory() {
+  const q = (document.getElementById('inv-search').value || '').toLowerCase();
+  const filter = document.getElementById('inv-filter').value;
+  const tbody = document.getElementById('inventory-body');
+  tbody.innerHTML = '';
+  let list = DB.products;
+  if (q) list = list.filter(p => (p.name||'').toLowerCase().includes(q) || (p.sku||'').toLowerCase().includes(q));
+  if (filter === 'low') list = list.filter(p => p.stock > 0 && p.stock <= p.reorder);
+  if (filter === 'out') list = list.filter(p => p.stock <= 0);
+  if (filter === 'thin') list = list.filter(p => marginPct(p) < 15);
+  if (!list.length) {
+    tbody.innerHTML = '<tr><td colspan="5" class="empty">No products found</td></tr>';
+    return;
+  }
+  const canEdit = isOwner();
+  list.forEach(p => {
+    const status = p.stock <= 0 ? '<span class="badge out">OUT</span>' :
+                   p.stock <= p.reorder ? '<span class="badge low">LOW</span>' :
+                   marginPct(p) < 15 ? '<span class="badge thin">THIN</span>' :
+                   '<span class="badge ok">OK</span>';
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td><strong>${esc(p.name)}</strong><br><span class="muted-sm">${esc(p.sku || '')}${p.perBox > 1 ? ` · ${p.perBox}/box` : ''}</span></td>
+      <td>${p.stock}</td>
+      <td>${money(p.sellBottle)} / ${money(p.costBox)}</td>
+      <td>${status}</td>
+      <td class="row-actions">
+        ${canEdit ? `<button class="btn btn-ghost btn-sm" onclick="editProduct('${esc(p.id)}')">Edit</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteProduct('${esc(p.id)}')">Del</button>` : '<span class="muted-sm">View</span>'}
+      </td>`;
+    tbody.appendChild(tr);
+  });
+}
+
+// ===================== SELECT HELPERS =====================
+function fillProductSelects() {
+  const opts = DB.products.map(p => `<option value="${esc(p.id)}" ${p.stock <= 0 ? 'disabled' : ''}>${esc(p.name)} (${p.stock})</option>`).join('');
+  const allOpts = DB.products.map(p => `<option value="${esc(p.id)}">${esc(p.name)} (${p.stock})</option>`).join('');
+  const sellSel = document.getElementById('sell-product');
+  const prevSell = sellSel.value;
+  sellSel.innerHTML = '<option value="">Select…</option>' + opts;
+  if (prevSell && DB.products.some(p => p.id === prevSell && p.stock > 0)) sellSel.value = prevSell;
+  document.getElementById('pur-product').innerHTML = allOpts || '<option value="">No products</option>';
+  document.getElementById('adj-product').innerHTML = allOpts;
+}
+function fillStaffSelects() {
+  const opts = DB.staff.map(s => `<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('');
+  ['sell-by','pay-by','e-by','open-by','close-by'].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const prev = el.value;
+    el.innerHTML = opts;
+    if (currentUser && DB.staff.some(s => s.id === currentUser.uid)) el.value = currentUser.uid;
+    else if (localUser) el.value = localUser.id;
+    else if (prev && DB.staff.some(s => s.id === prev)) el.value = prev;
+  });
+}
+function fillCustomerSelects() {
+  const opts = DB.customers.map(c => `<option value="${esc(c.id)}">${esc(c.name)} (${money(c.balance)})</option>`).join('');
+  document.getElementById('sell-customer').innerHTML = opts || '<option value="">No customers</option>';
+  document.getElementById('pay-customer').innerHTML = opts || '<option value="">No customers</option>';
+}
+
+// ===================== SELL (ATOMIC BATCH) =====================
+function updateSellPreview() {
+  const pid = document.getElementById('sell-product').value;
+  const qty = parseInt(document.getElementById('sell-qty').value, 10) || 0;
+  const box = document.getElementById('sell-preview');
+  if (!pid || qty < 1) { box.textContent = 'Select a product'; return; }
+  const p = DB.products.find(x => x.id === pid);
+  if (!p) return;
+  const total = priceOf({ pid, qty });
+  const cost = round2((p.costBox / (p.perBox || 1)) * qty);
+  const profit = round2(total - cost);
+  const warning = qty > p.stock ? `<div class="danger" style="margin-top:.25rem">Only ${p.stock} in stock</div>` : '';
+  box.innerHTML = `<div>Total: <strong>${money(total)}</strong></div>
+    <div>Est. Profit: <strong class="profit">${money(profit)}</strong> (${(total ? profit/total*100 : 0).toFixed(1)}%)</div>
+    <div class="muted-sm">Stock after: ${p.stock - qty}</div>${warning}`;
+}
+document.getElementById('sell-product').addEventListener('change', updateSellPreview);
+document.getElementById('sell-qty').addEventListener('input', updateSellPreview);
+document.getElementById('sell-payment').addEventListener('change', e => {
+  document.getElementById('credit-customer-row').style.display = e.target.value === 'Credit' ? 'block' : 'none';
+  document.getElementById('cash-row').style.display = ['Cash','Split'].includes(e.target.value) ? 'block' : 'none';
+  document.querySelector('[for=cash-given]').textContent = e.target.value === 'Split' ? 'Cash part (K)' : 'Amount received (K)';
+});
+document.getElementById('sell-search').addEventListener('input', e => {
+  const q = e.target.value.trim().toLowerCase();
+  if (!q) return;
+  const hits = DB.products.filter(p => (p.name||'').toLowerCase().includes(q));
+  const match = DB.products.find(p => (p.sku||'').toLowerCase() === q) || (hits.length === 1 ? hits[0] : null);
+  document.getElementById('sell-product').value = match && match.stock > 0 ? match.id : '';
+  updateSellPreview();
+});
+
+let cart = [];
+const priceOf = i => {
+  const p = DB.products.find(x => x.id === i.pid), n = p?.promoQty > 1 && p.promoPrice > 0 ? Math.floor(i.qty / p.promoQty) : 0;
+  return round2(n * (p?.promoPrice || 0) + (i.qty - n * (p?.promoQty || 0)) * p?.sellBottle);
+};
+const depositDue = () => round2(cart.reduce((t, i) => t + (DB.products.find(p => p.id === i.pid)?.deposit || 0) * i.qty, 0));
+const cartTotal = () => round2(cart.reduce((t, i) => t + priceOf(i), 0));
+function addToCart(pid = document.getElementById('sell-product').value, qty = parseInt(document.getElementById('sell-qty').value, 10)) {
+  const p = DB.products.find(x => x.id === pid);
+  if (!p || !(qty > 0)) { showToast('Choose a product and quantity', true); return false; }
+  const item = cart.find(i => i.pid === pid);
+  if ((item?.qty || 0) + qty > p.stock) { showToast('Not enough stock', true); return false; }
+  if (item) item.qty += qty; else cart.push({ pid, qty });
+  document.getElementById('sell-product').value = '';
+  document.getElementById('sell-qty').value = 1;
+  document.getElementById('sell-search').value = '';
+  updateSellPreview(); renderCart();
+  return true;
+}
+function removeFromCart(n) { cart.splice(n, 1); renderCart(); }
+function renderCart() {
+  cart = cart.filter(i => DB.products.some(p => p.id === i.pid));
+  const given = +document.getElementById('cash-given').value, total = cartTotal();
+  document.getElementById('cart').innerHTML = cart.map((i, n) => `<div class="bar-row"><span style="flex:1">${i.qty} × ${esc(DB.products.find(p => p.id === i.pid).name)}</span><span>${money(priceOf(i))}</span><button class="btn btn-danger btn-sm" onclick="removeFromCart(${n})" aria-label="Remove">✕</button></div>`).join('')
+    + (cart.length ? `<strong>Total: ${money(total)}</strong>${depositDue() ? `<div>Plus deposit: ${money(depositDue())}</div>` : ''}${given ? `<div>${given < total + depositDue() ? 'Short' : 'Change'}: ${money(Math.abs(given - total - depositDue()))}</div>` : ''}` : '');
+}
+function renderQuick() {
+  const sold = {};
+  DB.sales.slice(0, 500).forEach(s => sold[s.productId] = (sold[s.productId] || 0) + s.qty);
+  document.getElementById('quick').innerHTML = DB.products.filter(p => p.stock > 0)
+    .sort((a, b) => (sold[b.id] || 0) - (sold[a.id] || 0)).slice(0, 8)
+    .map(p => `<button class="btn btn-ghost" data-quick="${esc(p.id)}">${esc(p.name)}<br>${money(p.sellBottle)}</button>`).join('');
+}
+document.getElementById('quick').addEventListener('click', e => {
+  const b = e.target.closest('[data-quick]');
+  if (b) addToCart(b.dataset.quick, 1);
+});
+let selling = false;
+async function completeSale() {
+  if (selling) return;
+  if (DB.firebaseConfig && !isCloudActive()) return showToast('Sign in before selling', true);
+  if (!DB.currentShift) return showToast('Open a shift first (button at the top)', true);
+  if (document.getElementById('sell-product').value && !addToCart()) return;
+  if (!cart.length) return showToast('Cart is empty', true);
+  const payment = document.getElementById('sell-payment').value;
+  const byId = document.getElementById('sell-by').value;
+  if (!byId) return showToast('Select who is selling', true);
+  if (cart.some(i => !(DB.products.find(p => p.id === i.pid)?.stock >= i.qty))) return showToast('Not enough stock for an item in the cart', true);
+  const total = cartTotal();
+  const given = payment === 'Cash' ? +document.getElementById('cash-given').value : 0;
+  const dep = depositDue();
+  if (dep && payment === 'Credit') return showToast('Deposits cannot go on credit', true);
+  const split = payment === 'Split' ? round2(+document.getElementById('cash-given').value) : 0;
+  if (payment === 'Split' && !(split > 0 && split < total)) return showToast('Cash part must be less than the total', true);
+  if (given && given < total + dep) return showToast('Amount received is less than the total', true);
+  const c = payment === 'Credit' ? DB.customers.find(x => x.id === document.getElementById('sell-customer').value) : null;
+  if (payment === 'Credit' && !c) return showToast('Select a customer for credit', true);
+  if (c && c.limit > 0 && round2((c.balance || 0) + total) > c.limit) return showToast(`Over credit limit of ${money(c.limit)}`, true);
+  selling = true;
+  const receiptId = uid(), date = new Date().toISOString();
+  const items = cart.map(i => {
+    const p = DB.products.find(x => x.id === i.pid);
+    const lineTotal = priceOf(i), cost = round2(p.costBox / (p.perBox || 1) * i.qty);
+    return { id: uid(), receiptId, date, productId: p.id, productName: p.name, qty: i.qty, total: lineTotal, cost,
+      profit: round2(lineTotal - cost), payment, cashGiven: given ? round2(given - dep) : 0, cashPart: split ? round2(split * lineTotal / total) : 0,
+      by: DB.staff.find(s => s.id === byId)?.name || currentMember?.name || byId,
+      byUid: currentUser?.uid || byId, customerId: c?.id || null, customerName: c?.name || null, shiftId: DB.currentShift.id };
+  });
+  if (split) items[items.length - 1].cashPart = round2(split - items.slice(0, -1).reduce((t, s) => t + s.cashPart, 0));
+  const cashIn = payment === 'Cash' ? total : split;
+  if (dep) { items[0].deposit = dep; addDeposit(dep, items.reduce((t, s) => t + (DB.products.find(p => p.id === s.productId).deposit ? s.qty : 0), 0), payment === 'Split' ? 'Cash' : payment); }
+  if (isCloudActive()) {
+    const inc = firebase.firestore.FieldValue.increment;
+    const batch = dbFirestore.batch();
+    items.forEach(s => {
+      batch.set(colRef('sales').doc(s.id), s);
+      batch.update(colRef('products').doc(s.productId), { stock: inc(-s.qty) });
+    });
+    const shiftUpdate = { salesTotal: inc(total) };
+    if (cashIn) shiftUpdate.cashSales = inc(cashIn);
+    batch.update(colRef('shifts').doc(DB.currentShift.id), shiftUpdate);
+    if (c) batch.update(colRef('customers').doc(c.id), { balance: inc(total) });
+    // Not awaited: offline, this only finishes once the server is reached
+    batch.commit().catch(e => showToast('Sale rejected by cloud: ' + e.message, true));
+  } else {
+    items.forEach(s => { DB.products.find(p => p.id === s.productId).stock -= s.qty; DB.sales.unshift(s); });
+    if (c) c.balance = round2((c.balance || 0) + total);
+    DB.currentShift.salesTotal = round2((DB.currentShift.salesTotal || 0) + total);
+    if (cashIn) DB.currentShift.cashSales = round2((DB.currentShift.cashSales || 0) + cashIn);
+    saveLocal(); fillProductSelects(); fillCustomerSelects(); refreshDashboard();
+  }
+  cart = [];
+  document.getElementById('cash-given').value = '';
+  renderCart(); renderQuick(); updateSellPreview();
+  selling = false;
+  showToast('Sale recorded ✓'); tick();
+  showReceipt(items[0], items);
+}
+
+async function adjustStock() {
+  if (!isOwner()) return showToast('Owner access required', true);
+  const p = DB.products.find(x => x.id === document.getElementById('adj-product').value);
+  const n = parseInt(document.getElementById('adj-qty').value, 10);
+  if (!p || !n || p.stock + n < 0) return showToast('Check product and quantity', true);
+  const log = { id: uid(), date: new Date().toISOString(), productId: p.id, productName: p.name, boxes: 0, bottles: n, costBox: 0, total: 0,
+    supplier: `${document.getElementById('adj-reason').value} (${currentMember?.name || 'Owner'})` };
+  if (isCloudActive()) {
+    const batch = dbFirestore.batch();
+    batch.set(colRef('purchases').doc(log.id), log);
+    batch.update(colRef('products').doc(p.id), { stock: firebase.firestore.FieldValue.increment(n) });
+    batch.commit().catch(e => showToast('Adjustment rejected: ' + e.message, true));
+  } else {
+    p.stock += n; DB.purchases.unshift(log); saveLocal(); renderPurchases(); fillProductSelects();
+  }
+  document.getElementById('adj-qty').value = '';
+  showToast('Stock adjusted');
+}
+
+function debtDays(c) {
+  let left = c.balance || 0, oldest = null;
+  for (const s of DB.sales) {
+    if (left <= 0) break;
+    if (s.customerId === c.id) { left = round2(left - s.total); oldest = s.date; }
+  }
+  return oldest ? Math.floor((Date.now() - new Date(oldest)) / 864e5) : null;
+}
+function setLimit(id) {
+  if (!isOwner()) return;
+  const c = DB.customers.find(x => x.id === id);
+  const v = prompt(`Credit limit for ${c.name} (0 = no limit)`, c.limit || 0);
+  if (v === null || !(+v >= 0)) return;
+  c.limit = round2(+v);
+  if (isCloudActive()) colRef('customers').doc(id).update({ limit: c.limit }).catch(e => showToast(e.message, true));
+  else saveLocal();
+  renderCustomers();
+}
+
+function showReceipt(sale, items) {
+  items = items || (sale.receiptId ? DB.sales.filter(s => s.receiptId === sale.receiptId) : [sale]);
+  const total = round2(items.reduce((t, i) => t + i.total, 0));
+  const rows = items.filter(i => !i.voided).map(i => `${i.productName}: ${i.qty} x ${money(i.total / i.qty)} = ${money(i.total)}`);
+  const foot = [`TOTAL: ${money(total)}`, items[0]?.deposit ? `Refundable deposit: ${money(items[0].deposit)}` : '', `Payment: ${sale.payment}`,
+    sale.cashGiven ? `Received: ${money(sale.cashGiven)}  Change: ${money(sale.cashGiven - total)}` : '',
+    sale.customerName ? `Credit: ${sale.customerName}` : '', `Sold by: ${sale.by}`].filter(Boolean);
+  const when = new Date(sale.date).toLocaleString();
+  lastReceiptText = ["GLORY DAY'S LIQUOR STORE", when, ...rows, ...foot, 'Thank you!'].join('\n');
+  document.getElementById('receipt-content').innerHTML = `<h3>Glory Day's Liquor Store</h3><div class="muted">${esc(when)}</div><hr>`
+    + rows.map(r => `<div>${esc(r)}</div>`).join('') + '<hr>' + foot.map(r => `<div>${esc(r)}</div>`).join('') + '<hr><div>Thank you!</div>';
+  openModal('receipt-modal');
+}
+async function shareReceipt() {
+  if (!lastReceiptText) return;
+  if (navigator.share) {
+    try { await navigator.share({ title: "Glory Day's Receipt", text: lastReceiptText }); return; } catch (e) {}
+  }
+  try { await navigator.clipboard.writeText(lastReceiptText); showToast('Receipt copied'); }
+  catch (e) { showToast('Copy failed', true); }
+}
+
+// ===================== SALES HISTORY =====================
+
+let salesPage = 0;
+const PAGE_SIZE = 30;
+function renderSales() {
+  const from = document.getElementById('sales-from').value;
+  const to = document.getElementById('sales-to').value;
+  const pay = document.getElementById('sales-payment').value;
+  const q = (document.getElementById('sales-search').value || '').toLowerCase();
+  let list = DB.sales;
+  if (from) list = list.filter(s => localDateStr(s.date) >= from);
+  if (to) list = list.filter(s => localDateStr(s.date) <= to);
+  if (pay) list = list.filter(s => s.payment === pay);
+  if (q) list = list.filter(s => (s.productName||'').toLowerCase().includes(q) || (s.by||'').toLowerCase().includes(q));
+  document.getElementById('sales-count').textContent = `${list.length} sale(s)`;
+  const slice = list.slice(0, (salesPage + 1) * PAGE_SIZE);
+  const tbody = document.getElementById('sales-body');
+  tbody.innerHTML = '';
+  if (!slice.length) {
+    tbody.innerHTML = '<tr><td colspan="8" class="empty">No sales found</td></tr>';
+    document.getElementById('sales-more').style.display = 'none';
+    return;
+  }
+  slice.forEach(s => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${esc(new Date(s.date).toLocaleDateString())}</td>
+      <td>${esc(s.productName)}</td>
+      <td>${s.qty}</td>
+      <td>${money(s.total)}</td>
+      <td class="profit">${money(s.profit)}</td>
+      <td>${esc(s.payment)}</td>
+      <td>${esc(s.by)}</td>
+      <td><button class="btn btn-ghost btn-sm" data-receipt-id="${esc(s.id)}">Receipt</button>${isOwner() && !s.voided ? ` <button class="btn btn-danger btn-sm" onclick="voidSale('${esc(s.id)}')">Void</button>` : ''}</td>`;
+    tbody.appendChild(tr);
+  });
+  document.getElementById('sales-more').style.display = list.length > slice.length ? 'inline-flex' : 'none';
+}
+['sales-from','sales-to','sales-payment','sales-search'].forEach(id => {
+  const el = document.getElementById(id);
+  el.addEventListener('change', () => { salesPage = 0; renderSales(); });
+  el.addEventListener('input', () => { salesPage = 0; renderSales(); });
+});
+
+function voidSale(id) {
+  const s = DB.sales.find(x => x.id === id);
+  if (!isOwner() || !s || s.voided) return;
+  const back = s.payment === 'Cash' ? s.total : (s.cashPart || 0);
+  if (back && !DB.currentShift) return showToast('Open a shift to refund cash', true);
+  const c = s.customerId && DB.customers.find(x => x.id === s.customerId);
+  if (c && c.balance < s.total) return showToast('Credit already repaid: settle with the customer first', true);
+  const reason = prompt(`Reason for voiding ${s.qty} x ${s.productName}:`);
+  if (!reason) return;
+  const p = DB.products.find(x => x.id === s.productId);
+  const change = { voidedAt: new Date().toISOString(), voided: true, voidReason: reason, voidedQty: s.qty, voidedTotal: s.total, qty: 0, total: 0, cost: 0, profit: 0, productName: s.productName + ' (VOID)' };
+  if (isCloudActive()) {
+    const inc = firebase.firestore.FieldValue.increment, batch = dbFirestore.batch();
+    batch.update(colRef('sales').doc(id), change);
+    if (p) batch.update(colRef('products').doc(p.id), { stock: inc(s.qty) });
+    if (c) batch.update(colRef('customers').doc(c.id), { balance: inc(-s.total) });
+    if (back) batch.update(colRef('shifts').doc(DB.currentShift.id), { cashExpenses: inc(back) });
+    batch.commit().catch(e => showToast('Void rejected: ' + e.message, true));
+  } else {
+    if (p) p.stock += s.qty;
+    if (c) c.balance = round2(c.balance - s.total);
+    if (back) DB.currentShift.cashExpenses = round2((DB.currentShift.cashExpenses || 0) + back);
+    Object.assign(s, change);
+    saveLocal(); renderSales();
+  }
+  showToast('Sale voided');
+}
+
+function exportSalesCSV() {
+  if (!isOwner()) return showToast('Owner access required', true);
+  const rows = [['Date','Product','Qty','Total','Profit','Payment','By','Customer']];
+  DB.sales.forEach(s => rows.push([localDateStr(s.date), s.productName, s.qty, s.total, s.profit, s.payment, s.by, s.customerName || '']));
+  downloadCSV(rows, `glorydays-sales-${todayStr()}.csv`);
+}
+
+// ===================== PURCHASES (ATOMIC BATCH) =====================
+async function savePurchase() {
+  if (!isOwner()) return showToast('Owner access required', true);
+  const pid = document.getElementById('pur-product').value;
+  const boxes = parseInt(document.getElementById('pur-boxes').value, 10) || 0;
+  const cost = round2(+document.getElementById('pur-cost').value);
+  const supplier = document.getElementById('pur-supplier').value.trim();
+  if (!pid || boxes < 1 || isNaN(cost) || cost < 0) return showToast('Fill required fields', true);
+  const p = DB.products.find(x => x.id === pid);
+  if (!p) return;
+  const bottles = boxes * (p.perBox || 1);
+  const purchase = {
+    id: uid(), date: new Date().toISOString(),
+    productId: pid, productName: p.name, boxes, bottles, costBox: cost, total: round2(cost * boxes), supplier,
+    paid: document.getElementById('pur-paid').value === '' ? round2(cost * boxes) : Math.min(round2(cost * boxes), +document.getElementById('pur-paid').value),
+    byUid: currentUser?.uid || null
+  };
+
+  if (isCloudActive()) {
+    try {
+      const inc = firebase.firestore.FieldValue.increment;
+      const batch = dbFirestore.batch();
+      batch.set(colRef('purchases').doc(purchase.id), purchase);
+      batch.update(colRef('products').doc(pid), { stock: inc(bottles), costBox: cost });
+      batch.commit().catch(e => showToast('Cloud rejected: ' + e.message, true));
+    } catch (e) {
+      return showToast('Purchase failed: ' + e.message, true);
+    }
+  } else {
+    p.stock += bottles;
+    p.costBox = cost;
+    DB.purchases.unshift(purchase);
+    saveLocal();
+    renderPurchases();
+    renderInventory();
+    fillProductSelects();
+  }
+  document.getElementById('pur-paid').value = '';
+  closeAllModals();
+  showToast(`+${bottles} bottles added`);
+}
+function renderPurchases() {
+  const tbody = document.getElementById('purchases-body');
+  tbody.innerHTML = '';
+  if (!DB.purchases.length) {
+    tbody.innerHTML = '<tr><td colspan="7" class="empty">No purchases yet</td></tr>';
+    return;
+  }
+  DB.purchases.slice(0, 50).forEach(p => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${esc(new Date(p.date).toLocaleDateString())}</td>
+      <td>${esc(p.productName)}</td>
+      <td>${p.boxes}</td>
+      <td>${p.bottles}</td>
+      <td>${money(p.costBox)}</td>
+      <td>${money(p.total)}</td>
+      <td>${esc(p.supplier || '—')}</td>`;
+    addUndo(tr, 'purchases', p);
+    tbody.appendChild(tr);
+  });
+}
+
+// ===================== CREDIT =====================
+async function saveCustomer() {
+  const name = document.getElementById('c-name').value.trim();
+  const phone = document.getElementById('c-phone').value.trim();
+  if (!name) return showToast('Name required', true);
+  const cust = { id: uid(), name, phone, balance: 0 };
+  if (isCloudActive()) {
+    colRef('customers').doc(cust.id).set(cust).catch(e => showToast('Save failed: ' + e.message, true));
+  } else {
+    DB.customers.push(cust);
+    saveLocal();
+    renderCustomers();
+    fillCustomerSelects();
+  }
+  closeAllModals();
+  document.getElementById('c-name').value = '';
+  document.getElementById('c-phone').value = '';
+  showToast('Customer added');
+}
+async function deleteCustomer(id) {
+  if (!isOwner()) return showToast('Owner access required', true);
+  const c = DB.customers.find(x => x.id === id);
+  if (!c) return;
+  if ((c.balance || 0) > 0 && !confirm(`${c.name} still owes ${money(c.balance)}. Remove anyway?`)) return;
+  if (isCloudActive()) {
+    colRef('customers').doc(id).delete().catch(e => showToast('Delete failed: ' + e.message, true));
+  } else {
+    DB.customers = DB.customers.filter(x => x.id !== id);
+    saveLocal();
+    renderCustomers();
+    fillCustomerSelects();
+    refreshDashboard();
+  }
+  showToast('Customer removed');
+}
+function renderCustomers() {
+  const tbody = document.getElementById('customers-body');
+  tbody.innerHTML = '';
+  if (!DB.customers.length) {
+    tbody.innerHTML = '<tr><td colspan="4" class="empty">No customers</td></tr>';
+    return;
+  }
+  const canDel = isOwner();
+  DB.customers.forEach(c => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${esc(c.name)}</td>
+      <td>${esc(c.phone || '—')}${debtDays(c) !== null ? `<div class="muted-sm">Owing ${debtDays(c)} days</div>` : ''}</td>
+      <td class="${c.balance > 0 ? 'warn' : ''}">${money(c.balance)}</td>
+      <td>${c.balance > 0 ? `<button class="btn btn-ghost btn-sm" onclick="remind('${esc(c.id)}')">Remind</button> ` : ''}${canDel ? `<button class="btn btn-ghost btn-sm" onclick="setLimit('${esc(c.id)}')">Limit ${c.limit > 0 ? money(c.limit) : 'none'}</button> <button class="btn btn-ghost btn-sm" onclick="deleteCustomer('${esc(c.id)}')">Remove</button>` : ''}</td>`;
+    tbody.appendChild(tr);
+  });
+}
+async function recordPayment() {
+  const cid = document.getElementById('pay-customer').value;
+  const amount = round2(+document.getElementById('pay-amount').value);
+  const method = document.getElementById('pay-method').value;
+  const byId = document.getElementById('pay-by').value;
+  if (!cid || amount <= 0 || !byId) return showToast('Fill all fields', true);
+  const c = DB.customers.find(x => x.id === cid);
+  if (!c) return;
+  if (amount > (c.balance || 0)) return showToast('More than the customer owes', true);
+  if (method === 'Cash' && !DB.currentShift) return showToast('Open a shift to take cash', true);
+  const applied = amount;
+  const pay = {
+    id: uid(), date: new Date().toISOString(),
+    customerId: cid, customerName: c.name, amount, method,
+    by: DB.staff.find(s => s.id === byId)?.name || currentMember?.name || byId,
+    byUid: currentUser?.uid || byId,
+    shiftId: DB.currentShift?.id || null
+  };
+
+  if (isCloudActive()) {
+    try {
+      const inc = firebase.firestore.FieldValue.increment;
+      const batch = dbFirestore.batch();
+      batch.set(colRef('payments').doc(pay.id), pay);
+      batch.update(colRef('customers').doc(cid), { balance: inc(-applied) });
+      if (DB.currentShift && method === 'Cash') {
+        batch.update(colRef('shifts').doc(DB.currentShift.id), { cashPayments: inc(amount) });
+      }
+      batch.commit().catch(e => showToast('Payment rejected: ' + e.message, true));
+    } catch (e) {
+      return showToast('Payment failed: ' + e.message, true);
+    }
+  } else {
+    c.balance = round2(Math.max(0, (c.balance || 0) - amount));
+    DB.payments.unshift(pay);
+    if (DB.currentShift && method === 'Cash') {
+      DB.currentShift.cashPayments = round2((DB.currentShift.cashPayments || 0) + amount);
+    }
+    saveLocal();
+    renderCustomers();
+    renderPayments();
+    fillCustomerSelects();
+    refreshDashboard();
+  }
+  showToast('Payment recorded');
+  document.getElementById('pay-amount').value = '';
+}
+function renderPayments() {
+  const tbody = document.getElementById('payments-body');
+  tbody.innerHTML = '';
+  if (!DB.payments.length) {
+    tbody.innerHTML = '<tr><td colspan="5" class="empty">No payments yet</td></tr>';
+    return;
+  }
+  DB.payments.slice(0, 40).forEach(p => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${esc(new Date(p.date).toLocaleDateString())}</td>
+      <td>${esc(p.customerName)}</td>
+      <td>${money(p.amount)}</td>
+      <td>${esc(p.method)}</td>
+      <td>${esc(p.by)}</td>`;
+    addUndo(tr, 'payments', p);
+    tbody.appendChild(tr);
+  });
+}
+
+// ===================== EXPENSES =====================
+async function saveExpense() {
+  const cat = document.getElementById('e-cat').value;
+  const amount = round2(+document.getElementById('e-amount').value);
+  const note = document.getElementById('e-note').value.trim();
+  const source = document.getElementById('e-source').value;
+  const byId = document.getElementById('e-by').value;
+  if (!amount || amount <= 0) return showToast('Enter amount', true);
+  if (source === 'Cash' && !DB.currentShift) return showToast('Open a shift to pay from the till', true);
+  const exp = {
+    id: uid(), date: new Date().toISOString(),
+    category: cat, amount, note, source,
+    by: DB.staff.find(s => s.id === byId)?.name || currentMember?.name || byId,
+    byUid: currentUser?.uid || byId,
+    shiftId: DB.currentShift?.id || null
+  };
+
+  if (isCloudActive()) {
+    try {
+      const inc = firebase.firestore.FieldValue.increment;
+      const batch = dbFirestore.batch();
+      batch.set(colRef('expenses').doc(exp.id), exp);
+      if (DB.currentShift && source === 'Cash') {
+        batch.update(colRef('shifts').doc(DB.currentShift.id), { cashExpenses: inc(amount) });
+      }
+      batch.commit().catch(e => showToast('Cloud rejected: ' + e.message, true));
+    } catch (e) {
+      return showToast('Expense save failed: ' + e.message, true);
+    }
+  } else {
+    DB.expenses.unshift(exp);
+    if (DB.currentShift && source === 'Cash') {
+      DB.currentShift.cashExpenses = round2((DB.currentShift.cashExpenses || 0) + amount);
+    }
+    saveLocal();
+    renderExpenses();
+    refreshDashboard();
+  }
+  closeAllModals();
+  document.getElementById('e-amount').value = '';
+  document.getElementById('e-note').value = '';
+  showToast('Expense saved');
+}
+function renderExpenses() {
+  const tbody = document.getElementById('expenses-body');
+  tbody.innerHTML = '';
+  if (!DB.expenses.length) {
+    tbody.innerHTML = '<tr><td colspan="6" class="empty">No expenses</td></tr>';
+    return;
+  }
+  DB.expenses.slice(0, 50).forEach(e => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${esc(new Date(e.date).toLocaleDateString())}</td>
+      <td>${esc(e.category)}</td>
+      <td>${esc(e.note || '—')}</td>
+      <td class="danger">${money(e.amount)}</td>
+      <td>${esc(e.source || '—')}</td>
+      <td>${esc(e.by)}</td>`;
+    addUndo(tr, 'expenses', e);
+    tbody.appendChild(tr);
+  });
+}
+
+// ===================== DASHBOARD =====================
+function refreshDashboard() {
+  const today = todayStr();
+  const month = monthStart();
+  const salesToday = DB.sales.filter(s => localDateStr(s.date) === today);
+  const salesMonth = DB.sales.filter(s => localDateStr(s.date) >= month);
+  const expToday = DB.expenses.filter(e => localDateStr(e.date) === today);
+  const sum = (arr, key) => round2(arr.reduce((a, b) => a + (b[key] || 0), 0));
+
+  const profitToday = sum(salesToday, 'profit');
+  const expenseToday = sum(expToday, 'amount');
+  document.getElementById('dash-sales-today').textContent = money(sum(salesToday, 'total'));
+  document.getElementById('dash-profit-today').textContent = money(profitToday);
+  document.getElementById('dash-sales-month').textContent = money(sum(salesMonth, 'total'));
+  document.getElementById('dash-profit-month').textContent = money(sum(salesMonth, 'profit'));
+  document.getElementById('dash-exp-today').textContent = money(expenseToday);
+  const netEl = document.getElementById('dash-net-today');
+  netEl.textContent = money(profitToday - expenseToday);
+  netEl.className = 'value ' + (profitToday - expenseToday >= 0 ? 'profit' : 'danger');
+  document.getElementById('dash-credit').textContent = money(DB.customers.reduce((a, c) => a + (c.balance || 0), 0));
+
+  const low = DB.products.filter(p => p.stock > 0 && p.stock <= p.reorder).length;
+  const out = DB.products.filter(p => p.stock <= 0).length;
+  const thin = DB.products.filter(p => marginPct(p) < 15).length;
+  document.getElementById('dash-low').textContent = low;
+  document.getElementById('dash-out').textContent = out;
+  document.getElementById('dash-thin').textContent = thin;
+
+  const soon = localDateStr(new Date(Date.now() + 30 * 864e5));
+  const expiring = DB.products.filter(p => p.expiry && p.expiry <= soon && p.stock > 0);
+  const lowBanner = document.getElementById('low-stock-banner');
+  lowBanner.innerHTML = (out > 0 || low > 0)
+    ? `<div class="alert-banner ${out ? 'danger' : ''}">${out} out of stock • ${low} low stock items</div>`
+    : '';
+  if (expiring.length) lowBanner.innerHTML += `<div class="alert-banner danger">Expired or expiring within 30 days: ${expiring.map(p => `${esc(p.name)} (${esc(p.expiry)})`).join(', ')}</div>`;
+
+  const last30 = new Date(); last30.setDate(last30.getDate() - 30);
+  const recent = DB.sales.filter(s => new Date(s.date) >= last30);
+  const counts = {};
+  recent.forEach(s => { counts[s.productName] = (counts[s.productName] || 0) + s.qty; });
+  const top = Object.entries(counts).sort((a,b) => b[1]-a[1]).slice(0,5);
+  const bs = document.getElementById('best-sellers');
+  bs.innerHTML = top.length
+    ? top.map(([name, qty]) => {
+        const max = top[0][1];
+        return `<div class="bar-row"><span style="width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(name)}</span>
+          <div class="bar-track"><div class="bar-fill" style="width:${(qty/max*100)}%"></div></div>
+          <span>${qty}</span></div>`;
+      }).join('')
+    : '<div class="empty">No sales in last 30 days</div>';
+
+  const tbody = document.getElementById('dash-recent-sales');
+  tbody.innerHTML = '';
+  if (!DB.sales.length) {
+    tbody.innerHTML = '<tr><td colspan="5" class="empty">No sales yet</td></tr>';
+  } else {
+    DB.sales.slice(0, 8).forEach(s => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td>${esc(new Date(s.date).toLocaleDateString())}</td><td>${esc(s.productName)}</td><td>${s.qty}</td><td>${money(s.total)}</td><td>${esc(s.by)}</td>`;
+      tbody.appendChild(tr);
+    });
+  }
+  updateShiftUI();
+}
+
+function renderReport() {
+  const from = document.getElementById('report-from').value || monthStart();
+  const to = document.getElementById('report-to').value || todayStr();
+  const sales = DB.sales.filter(s => localDateStr(s.date) >= from && localDateStr(s.date) <= to);
+  const exp = DB.expenses.filter(e => localDateStr(e.date) >= from && localDateStr(e.date) <= to);
+  const totalSales = round2(sales.reduce((a,s) => a + s.total, 0));
+  const totalProfit = round2(sales.reduce((a,s) => a + s.profit, 0));
+  const totalExp = round2(exp.reduce((a,e) => a + e.amount, 0));
+  const byPay = {};
+  sales.forEach(s => addPay(byPay, s));
+  document.getElementById('daily-report').innerHTML = `
+    <div class="grid grid-4" style="margin-top:.5rem">
+      <div class="card"><h3>Sales</h3><div class="value money">${money(totalSales)}</div></div>
+      <div class="card o"><h3>Profit</h3><div class="value profit">${money(totalProfit)}</div></div>
+      <div class="card"><h3>Expenses</h3><div class="value danger">${money(totalExp)}</div></div>
+      <div class="card o"><h3>Net</h3><div class="value ${totalProfit - totalExp >= 0 ? 'profit' : 'danger'}">${money(totalProfit - totalExp)}</div></div>
+    </div>
+    <p class="muted-sm" style="margin-top:.7rem">${sales.length} sales • ${exp.length} expenses</p>
+    ${reportCharts(sales, exp, byPay)}`;
+}
+function bars(title, data, color) {
+  const rows = Object.entries(data).filter(r => r[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, 8), max = rows[0]?.[1];
+  if (!max) return '';
+  return `<h3 class="chart-title">${title}</h3>` + rows.map(([k, v]) => `<div class="chart-row"><div><span>${esc(k)}</span><strong>${money(v)}</strong></div><div class="bar-track"><div class="bar-fill grow" style="width:${v / max * 100}%;background:${color}"></div></div></div>`).join('');
+}
+function reportCharts(sales, exp, byPay) {
+  if (!sales.length && !exp.length) return '<div class="empty">Nothing recorded for these dates</div>';
+  const days = {}, items = {}, costs = {};
+  const add = (t, k, v) => t[k] = round2((t[k] || 0) + v);
+  sales.filter(s => !s.voided).forEach(s => { add(days, localDateStr(s.date), s.total); add(items, s.productName, s.total); });
+  exp.forEach(e => add(costs, e.category || 'Other', e.amount));
+  const last = Object.keys(days).sort().slice(-14), max = Math.max(...last.map(d => days[d]), 1);
+  return (last.length ? `<h3 class="chart-title">Daily sales (last ${last.length} selling days, K)</h3><div class="columns">${last.map(d => `<div><small>${Math.round(days[d])}</small><i class="rise" style="height:${days[d] / max * 110}px"></i><small>${d.slice(8)}/${d.slice(5, 7)}</small></div>`).join('')}</div>` : '')
+    + bars('How customers paid', byPay, '#146c43') + bars('Top products by sales', items, '#e9a319') + bars('Expenses by category', costs, '#b3261e');
+}
+
+// ===================== SHIFTS =====================
+function expectedShiftCash(shift) {
+  return round2(
+    (shift.openingFloat || 0) +
+    (shift.cashSales || 0) +
+    (shift.cashPayments || 0) -
+    (shift.cashExpenses || 0)
+  );
+}
+function updateShiftUI() {
+  const status = document.getElementById('shift-status');
+  const panel = document.getElementById('shift-panel');
+  const banner = document.getElementById('shift-banner');
+  const warn = document.getElementById('sell-shift-warn');
+
+  if (DB.currentShift) {
+    const expCash = expectedShiftCash(DB.currentShift);
+    status.textContent = 'Shift open ▾';
+    status.className = 'pill cloud';
+    banner.innerHTML = `<div class="alert-banner">Shift open since ${esc(new Date(DB.currentShift.openedAt).toLocaleString())} by ${esc(DB.currentShift.openedBy)}</div>`;
+    warn.innerHTML = '';
+    panel.innerHTML = `
+      <p><strong>Opened:</strong> ${esc(new Date(DB.currentShift.openedAt).toLocaleString())} by ${esc(DB.currentShift.openedBy)}</p>
+      <p>Float: ${money(DB.currentShift.openingFloat || 0)} • Cash sales: ${money(DB.currentShift.cashSales || 0)}</p>
+      <p>Cash credit repaid: ${money(DB.currentShift.cashPayments || 0)} • Cash expenses: ${money(DB.currentShift.cashExpenses || 0)}</p>
+      <p style="white-space:pre-wrap">${esc(checkText(DB.currentShift))}</p>
+      <p style="margin-top:.25rem"><strong>Expected in drawer: ${money(expCash)}</strong></p>
+      <div class="form-row" style="margin-top:.8rem">
+        <div><label for="close-cash">Counted cash (K)</label><input type="number" id="close-cash" step="0.01" min="0" inputmode="decimal"/></div>
+        <div><label for="close-by">Closed by</label><select id="close-by"></select></div>
+      </div>
+      <button class="btn btn-amber btn-block" onclick="closeShift()">Close Shift</button>`;
+    fillStaffSelects();
+  } else {
+    status.textContent = 'Open shift ▾';
+    status.className = 'pill';
+    banner.innerHTML = '';
+    warn.innerHTML = `<div class="alert-banner danger">No shift open – tap “Open shift” at the top before selling</div>`;
+    panel.innerHTML = `
+      <p class="muted">No active shift</p>
+      <div class="form-row" style="margin-top:.6rem">
+        <div><label for="open-float">Cash in drawer now (K)</label><input type="number" id="open-float" step="0.01" min="0" inputmode="decimal"/></div>
+        <div><label for="open-by">Opened by</label><select id="open-by"></select></div>
+      </div>
+      <button class="btn btn-success" style="margin-top:.5rem" onclick="openShift()">Count stock and open shift</button>`;
+    fillStaffSelects();
+  }
+
+  const hist = document.getElementById('shift-history');
+  hist.innerHTML = DB.shifts.slice(0, 10).map(s => `
+    <div class="card" style="margin-bottom:.5rem;font-size:.82rem">
+      <strong>${esc(new Date(s.openedAt).toLocaleDateString())}</strong> • ${esc(s.openedBy)} → ${esc(s.closedBy || '—')}<br>
+      Sales: ${money(s.salesTotal || 0)} • Expected: ${money(s.expectedCash || 0)} • Counted: ${money(s.countedCash || 0)}
+      ${s.difference != null ? ` • Diff: <span class="${s.difference === 0 ? 'profit' : 'danger'}">${money(s.difference)}</span>` : ''}
+      <div style="white-space:pre-wrap">${esc(checkText(s))}</div>
+    </div>`).join('') || '<div class="empty">No past shifts</div>';
+}
+async function openShift() {
+  const raw = document.getElementById('open-float').value;
+  if (raw === '' || !(+raw >= 0)) return showToast('Count the cash in the drawer first', true);
+  const float = round2(+raw), byId = document.getElementById('open-by').value;
+  const prev = DB.shifts[0];
+  const cashDiff = prev ? round2(float - (prev.countedCash || 0)) : 0;
+  // Blind count: expected numbers are only shown after saving
+  const o = overlay('<h2>Count the stock</h2><p class="muted-sm">Count every item in the shop, including 0.</p>'
+    + DB.products.map(p => `<label>${esc(p.name)}<input type="number" min="0" step="1" inputmode="numeric" data-id="${esc(p.id)}"/></label>`).join('')
+    + '<button class="btn btn-success btn-block" data-save>Save count and open shift</button>');
+  o.querySelector('[data-save]').onclick = () => {
+    const inputs = [...o.querySelectorAll('input')];
+    if (inputs.some(i => i.value === '' || !(+i.value >= 0))) return showToast('Fill in every item', true);
+    if (DB.currentShift) { o.remove(); return showToast('A shift is already open', true); }
+    if (!confirm('Save this count? It cannot be changed.')) return;
+    const stockDiffs = inputs.map(i => {
+      const p = DB.products.find(x => x.id === i.dataset.id), counted = Math.floor(+i.value);
+      return { name: p.name, expected: p.stock, counted, diff: counted - p.stock, value: round2((counted - p.stock) * p.sellBottle) };
+    }).filter(r => r.diff);
+    o.remove();
+    startShift(float, byId, { countedItems: inputs.length, stockDiffs, previousCash: prev ? prev.countedCash || 0 : null, cashDiff });
+    overlay(`<h2>Opening check</h2><pre style="white-space:pre-wrap">${esc(checkText({ openingFloat: float, stockDiffs, previousCash: prev ? prev.countedCash || 0 : null, cashDiff }))}</pre>`);
+  };
+}
+function checkText(s) {
+  if (!s.stockDiffs) return '';
+  return [s.previousCash == null ? `Cash counted: ${money(s.openingFloat)} (no previous shift)`
+      : `Cash: ${money(s.openingFloat)} now, ${money(s.previousCash)} at last close. Difference: ${money(s.cashDiff)}`,
+    s.stockDiffs.length ? 'Stock differences:' : 'Stock matches the records.',
+    ...s.stockDiffs.map(r => `  ${r.name}: expected ${r.expected}, counted ${r.counted} (${r.diff > 0 ? '+' : ''}${r.diff}, ${money(r.value)})`)].join('\n');
+}
+function startShift(float, byId, check) {
+  const by = DB.staff.find(s => s.id === byId)?.name || currentMember?.name || 'Owner';
+  const shift = {
+    id: uid(), open: true, openedAt: new Date().toISOString(), openedBy: by,
+    openedByUid: currentUser?.uid || byId,
+    openingFloat: float, ...check, salesTotal: 0, cashSales: 0, cashPayments: 0, cashExpenses: 0
+  };
+  if (isCloudActive()) {
+    colRef('shifts').doc(shift.id).set(shift).catch(e => showToast('Could not open shift: ' + e.message, true));
+  } else {
+    DB.currentShift = shift;
+    saveLocal();
+    updateShiftUI();
+  }
+  showToast('Shift opened');
+  document.getElementById('shift-drop').hidden = true;
+}
+async function closeShift() {
+  if (!DB.currentShift) return;
+  const countedRaw = document.getElementById('close-cash').value;
+  if (countedRaw === '' || isNaN(+countedRaw)) return showToast('Enter counted cash', true);
+  const counted = round2(+countedRaw);
+  const byId = document.getElementById('close-by')?.value;
+  const closedBy = DB.staff.find(s => s.id === byId)?.name || currentMember?.name || 'Owner';
+  const expected = expectedShiftCash(DB.currentShift);
+  const diff = round2(counted - expected);
+  if (!confirm(`Close shift? Counted ${money(counted)}, expected ${money(expected)}.`)) return;
+  const closedData = {
+    open: false,
+    closedAt: new Date().toISOString(),
+    closedBy,
+    closedByUid: currentUser?.uid || byId,
+    expectedCash: expected,
+    countedCash: counted,
+    difference: diff
+  };
+  if (isCloudActive()) {
+    colRef('shifts').doc(DB.currentShift.id).update(closedData).catch(e => showToast('Could not close shift: ' + e.message, true));
+  } else {
+    Object.assign(DB.currentShift, closedData);
+    DB.shifts.unshift(DB.currentShift);
+    DB.currentShift = null;
+    saveLocal();
+    updateShiftUI();
+  }
+  document.getElementById('shift-drop').hidden = true;
+  showToast(diff === 0 ? 'Shift closed – exact match!' : `Shift closed – difference ${money(diff)}`);
+}
+
+// ===================== SETTINGS =====================
+function addStaff() {
+  if (!isOwner()) return showToast('Owner access required', true);
+  if (isCloudActive()) {
+    return showToast('Add cloud users in Firebase Auth + Firestore members collection (see README)', true);
+  }
+  const name = document.getElementById('staff-name').value.trim();
+  if (!name) return showToast('Enter name', true);
+  if (DB.staff.some(s => s.name.toLowerCase() === name.toLowerCase())) return showToast('Staff already exists', true);
+  DB.staff.push({ id: uid(), name });
+  document.getElementById('staff-name').value = '';
+  saveLocal();
+  renderStaff();
+  fillStaffSelects();
+  showToast('Staff added');
+}
+function renderStaff() {
+  document.getElementById('staff-list').innerHTML = DB.staff.map(s =>
+    `<div style="display:flex;justify-content:space-between;align-items:center;padding:.35rem 0;border-bottom:1px solid var(--border)">
+      <span>${esc(s.name)}${s.role ? ` <span class="muted-sm">(${esc(s.role)})</span>` : ''}</span>
+      ${!isCloudActive() && isOwner() ? `<button class="btn btn-ghost btn-sm" onclick="resetPin('${esc(s.id)}')">Reset PIN</button>` : ''}
+      ${!isCloudActive() && isOwner() && s.role !== 'owner' ? `<button class="btn btn-danger btn-sm" onclick="removeStaff('${esc(s.id)}')">Remove</button>` : ''}
+    </div>`).join('');
+}
+function removeStaff(id) {
+  if (!isOwner()) return showToast('Owner access required', true);
+  if (!confirm('Remove staff member?')) return;
+  DB.staff = DB.staff.filter(s => s.id !== id);
+  if (!DB.staff.length) DB.staff = [{ id: 's1', name: 'Owner' }];
+  saveLocal();
+  renderStaff();
+  fillStaffSelects();
+}
+async function setPin() {
+  const cur = document.getElementById('cur-pin').value.trim();
+  const neu = document.getElementById('new-pin').value.trim();
+  const savedHash = localStorage.getItem(PIN_LOCAL_KEY);
+  if (savedHash) {
+    const curHash = await hashPin(cur);
+    if (curHash !== savedHash) return showToast('Current PIN incorrect', true);
+  }
+  if (!/^\d{4,6}$/.test(neu)) return showToast('PIN must be 4–6 digits', true);
+  localStorage.setItem(PIN_LOCAL_KEY, await hashPin(neu));
+  showToast('PIN saved (local only)');
+  document.getElementById('cur-pin').value = '';
+  document.getElementById('new-pin').value = '';
+}
+async function clearPin() {
+  const cur = document.getElementById('cur-pin').value.trim();
+  const savedHash = localStorage.getItem(PIN_LOCAL_KEY);
+  if (savedHash) {
+    const curHash = await hashPin(cur);
+    if (curHash !== savedHash) return showToast('Current PIN incorrect', true);
+  }
+  localStorage.removeItem(PIN_LOCAL_KEY);
+  document.getElementById('cur-pin').value = '';
+  showToast('PIN removed');
+}
+
+// ===================== FIREBASE INIT & AUTH LISTENER =====================
+function parseFirebaseConfigSafely(raw) {
+  let text = raw.trim()
+    .replace(/^const\s+\w+\s*=\s*/, '')
+    .replace(/;\s*$/, '');
+  try { return JSON.parse(text); } catch (e) {}
+  const normalized = text
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+    .replace(/\/\/.*$/gm, '')
+    .replace(/,\s*([}\]])/g, '$1')
+    .replace(/([{,]\s*)([a-zA-Z0-9_]+)\s*:/g, '$1"$2":')
+    .replace(/'([^']*)'/g, '"$1"');
+  return JSON.parse(normalized);
+}
+
+async function initFirebase(configObj) {
+  try {
+    if (typeof firebase === 'undefined' || !firebase.auth || !firebase.firestore) {
+      document.getElementById('firebase-status').textContent = 'Offline — Firebase SDK unavailable.';
+      isCloudEnabled = false;
+      updateSyncStatus();
+      return false;
+    }
+    stopCloudListeners();
+    if (firebase.apps.length) firebaseApp = firebase.apps[0];
+    else firebaseApp = firebase.initializeApp(configObj);
+    auth = firebase.auth();
+    dbFirestore = firebase.firestore();
+    try { dbFirestore.settings({ experimentalForceLongPolling: true, merge: true }); } catch (e) { console.error(e); }
+    try {
+      dbFirestore.enablePersistence().catch(() => {});
+    } catch (e) { /* ignore multiple-tab / unsupported */ }
+    isCloudEnabled = true;
+
+    auth.onAuthStateChanged(checkUser = shared(async user => {
+      currentUser = user;
+      if (!user) {
+        currentMember = null;
+        stopCloudListeners();
+        applyRoleUI();
+        updateSyncStatus();
+        document.getElementById('firebase-status').textContent = 'Connected — sign in to sync data.';
+        document.getElementById('firebase-status').style.color = '#fbbf24';
+        document.getElementById('auth-screen').classList.add('open');
+        return;
+      }
+
+      try {
+        document.getElementById('auth-error').textContent = 'Password accepted. Checking your staff record…';
+        const memSnap = await Promise.race([colRef('members').doc(user.uid).get(),
+          new Promise((_, no) => setTimeout(() => no(new Error(`no answer from the database after 20 seconds (project ${DB.firebaseConfig.projectId})`)), 20000))]);
+        if (!memSnap.exists) {
+          document.getElementById('auth-error').textContent = `Account ${user.email} is not added to store "${DB.storeId}". Ask the owner to add your UID (${user.uid}) to stores/${DB.storeId}/members.`;
+          document.getElementById('auth-screen').classList.add('open');
+          currentMember = null;
+          stopCloudListeners();
+          applyRoleUI();
+          updateSyncStatus();
+          await auth.signOut();
+          return;
+        }
+        const m = memSnap.data();
+        if (m.active === false) {
+          document.getElementById('auth-error').textContent = 'This staff account has been disabled.';
+          document.getElementById('auth-screen').classList.add('open');
+          await auth.signOut();
+          return;
+        }
+        currentMember = { uid: user.uid, email: user.email, name: m.name || user.email, role: m.role || 'staff' };
+        document.getElementById('auth-error').textContent = '';
+        document.getElementById('auth-screen').classList.remove('open');
+        document.getElementById('firebase-status').textContent = `Live sync active • Store: ${DB.storeId}`;
+        document.getElementById('firebase-status').style.color = '#86efac';
+        applyRoleUI();
+        updateSyncStatus();
+        startCloudListeners();
+      } catch (err) {
+        console.error(err);
+        let test;
+        try {
+          const r = await fetch(`https://firestore.googleapis.com/v1/projects/${DB.firebaseConfig.projectId}/databases/(default)/documents/stores/${DB.storeId}/members/${user.uid}`,
+            { headers: { Authorization: 'Bearer ' + await user.getIdToken() }, signal: AbortSignal.timeout(20000) });
+          test = { 200: 'record found', 403: 'blocked by the rules', 404: 'no record with this UID' }[r.status] || 'error ' + r.status;
+        } catch (e) { test = 'database unreachable on this network'; }
+        openLogin(`Signed in, but your staff record could not be read (${err.code || err.message}). Direct test: ${test}. UID: ${user.uid}`);
+      }
+    }));
+    return true;
+  } catch (err) {
+    console.error(err);
+    window.initError = err.message;
+    showToast('Firebase init failed: ' + err.message, true);
+    isCloudEnabled = false;
+    updateSyncStatus();
+    return false;
+  }
+}
+
+async function uploadLocalToCloud() {
+  if (!isCloudActive() || !isOwner()) return showToast('Sign in as Owner first', true);
+  if (!confirm(`Upload local products, customers, sales, purchases, expenses, payments & shifts into Firestore store "${DB.storeId}"?`)) return;
+  try {
+    const src = JSON.parse(localStorage.getItem('gd_before_cloud')) || DB;
+    const groups = [
+      ['products', src.products],
+      ['customers', src.customers],
+      ['sales', src.sales],
+      ['purchases', src.purchases],
+      ['payments', src.payments],
+      ['expenses', src.expenses],
+      ['shifts', src.currentShift ? [src.currentShift, ...src.shifts] : src.shifts]
+    ];
+    let ops = 0;
+    let batch = dbFirestore.batch();
+    for (const [name, list] of groups) {
+      for (const item of (list || [])) {
+        if (!item || !item.id) continue;
+        batch.set(colRef(name).doc(item.id), item, { merge: true });
+        ops++;
+        if (ops >= 400) { await batch.commit(); batch = dbFirestore.batch(); ops = 0; }
+      }
+    }
+    if (ops > 0) await batch.commit();
+    localStorage.removeItem('gd_before_cloud');
+    showToast('Local data uploaded to cloud ✓');
+  } catch (e) {
+    showToast('Upload failed: ' + e.message, true);
+  }
+}
+
+function updateSyncStatus() {
+  const el = document.getElementById('sync-status');
+  if (isCloudActive() && navigator.onLine) {
+    el.textContent = 'Syncing…';
+    el.className = 'pill cloud';
+    dbFirestore.waitForPendingWrites().then(() => { if (navigator.onLine) el.textContent = 'Synced ✓'; });
+    el.className = 'pill cloud';
+  } else if (isCloudActive() && !navigator.onLine) {
+    el.textContent = 'Offline, will sync';
+    el.className = 'pill offline';
+  } else if (isCloudEnabled) {
+    el.textContent = 'Sign In';
+    el.className = 'pill offline';
+  } else {
+    el.textContent = 'Local';
+    el.className = 'pill offline';
+  }
+}
+
+async function saveFirebase() {
+  if (!isOwner()) return showToast('Owner access required', true);
+  const raw = document.getElementById('firebase-config').value.trim();
+  const storeId = document.getElementById('store-id-input').value.trim() || DEFAULT_STORE_ID;
+  if (!raw) return showToast('Paste config first', true);
+  try {
+    const config = parseFirebaseConfigSafely(raw);
+    if (!config || !config.apiKey || !config.projectId) {
+      return showToast('Config must include apiKey and projectId', true);
+    }
+    if (!DB.lastSync && (DB.sales.length || DB.products.length)) localStorage.setItem('gd_before_cloud', JSON.stringify(DB));
+    DB.firebaseConfig = config;
+    DB.storeId = storeId;
+    saveLocal();
+    if (await initFirebase(config)) showToast('Cloud connected — please sign in');
+  } catch (err) {
+    showToast('Invalid Firebase JSON config', true);
+    console.error(err);
+  }
+}
+async function clearFirebase() {
+  if (!isOwner()) return showToast('Owner access required', true);
+  stopCloudListeners();
+  if (auth) { try { await auth.signOut(); } catch (e) {} }
+  DB.firebaseConfig = null;
+  isCloudEnabled = false;
+  currentUser = null;
+  currentMember = null;
+  firebaseApp = null;
+  auth = null;
+  dbFirestore = null;
+  saveLocal();
+  applyRoleUI();
+  updateSyncStatus();
+  document.getElementById('firebase-status').textContent = 'Local only — data never leaves this device.';
+  document.getElementById('firebase-status').style.color = '';
+  showToast('Switched to local only');
+  showLogin();
+}
+function openLogin(msg) {
+  if (!auth) return showToast('Cloud login could not load. Check the internet and reopen the app.', true);
+  if (currentUser && !currentMember && navigator.onLine) auth.signOut();
+  if (msg) document.getElementById('auth-error').textContent = msg;
+  document.getElementById('auth-screen').classList.add('open');
+}
+document.getElementById('sync-status').addEventListener('click', () => { if (DB.firebaseConfig && !isCloudActive()) openLogin(); });
+
+function syncNow() {
+  if (!isCloudActive()) return openLogin();
+  startCloudListeners();
+  showToast('Sync refreshed');
+}
+
+// ===================== UTILITIES =====================
+function downloadCSV(rows, filename) {
+  const csv = rows.map(r => r.map(c => `"${String(c ?? '').replace(/"/g,'""')}"`).join(',')).join('\n');
+  const blob = new Blob([csv], { type: 'text/csv' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+async function exportAllData() {
+  if (!isOwner()) return showToast('Owner access required', true);
+  const clean = { ...DB };
+  if (isCloudActive()) {
+    try {
+      for (const n of ['sales','purchases','payments','expenses']) clean[n] = (await colRef(n).get()).docs.map(d => d.data());
+    } catch (e) { return showToast('Backup failed: ' + e.message, true); }
+  }
+  delete clean.pin;
+  const blob = new Blob([JSON.stringify(clean, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `glorydays-backup-${todayStr()}.json`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  showToast('Backup downloaded');
+}
+function importAllData(e) {
+  const file = e.target.files?.[0];
+  e.target.value = '';
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(reader.result);
+      if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.products) || !Array.isArray(parsed.sales)) {
+        return showToast('Invalid backup file', true);
+      }
+      if (!confirm('Restore this backup locally? (In cloud mode, click "Upload Local Data to Store" afterwards to push.)')) return;
+      const keepCfg = DB.firebaseConfig;
+      const keepStore = DB.storeId;
+      DB = { ...defaultData(), ...parsed, firebaseConfig: parsed.firebaseConfig || keepCfg, storeId: parsed.storeId || keepStore };
+      delete DB.pin;
+      saveLocal();
+      const active = document.querySelector('.nav-btn.active')?.dataset.view || 'dashboard';
+      refreshView(active);
+      fillProductSelects();
+      fillStaffSelects();
+      fillCustomerSelects();
+      showToast('Backup restored locally ✓');
+    } catch (err) {
+      showToast('Could not read JSON backup', true);
+    }
+  };
+  reader.readAsText(file);
+}
+function resetAllData() {
+  if (!confirm('Delete ALL local data? (Does not delete cloud Firestore records.)')) return;
+  if (!confirm('Really sure?')) return;
+  const keepCfg = DB.firebaseConfig;
+  const keepStore = DB.storeId;
+  DB = defaultData();
+  DB.firebaseConfig = keepCfg;
+  DB.storeId = keepStore;
+  saveLocal();
+  location.reload();
+}
+
+function refreshView(view) {
+  if (view === 'dashboard') refreshDashboard();
+  if (view === 'inventory') renderInventory();
+  if (view === 'sales') { salesPage = 0; renderSales(); }
+  if (view === 'purchases') { renderPurchases(); fillProductSelects(); }
+  if (view === 'credit') { renderCustomers(); renderPayments(); fillCustomerSelects(); fillStaffSelects(); }
+  if (view === 'expenses') renderExpenses();
+  if (view === 'reports') { renderReport(); updateShiftUI(); }
+  if (view === 'settings') { renderStaff(); fillStaffSelects(); applyRoleUI(); }
+  if (view === 'sell') { renderQuick(); renderCart(); fillProductSelects(); fillStaffSelects(); fillCustomerSelects(); updateSellPreview(); updateShiftUI(); }
+}
+
+// ===================== CORRECTIONS =====================
+function addUndo(tr, col, x) {
+  if (isOwner() && !x.voided) tr.lastElementChild.insertAdjacentHTML('beforeend', ` <button class="btn btn-danger btn-sm" onclick="undoEntry('${col}','${esc(x.id)}')">Undo</button>`);
+}
+function undoEntry(col, id) {
+  const x = DB[col].find(r => r.id === id);
+  if (!isOwner() || !x || x.voided) return;
+  const cash = (col === 'payments' && x.method === 'Cash') || (col === 'expenses' && x.source === 'Cash');
+  if (cash && !DB.currentShift) return showToast('Open a shift first', true);
+  const p = col === 'purchases' && DB.products.find(r => r.id === x.productId);
+  if (p && p.stock < x.bottles) return showToast('Some of that stock is already sold: use Stock count', true);
+  if (!confirm('Undo this entry?')) return;
+  const c = col === 'payments' && DB.customers.find(r => r.id === x.customerId);
+  const change = { voided: true, voidedAt: new Date().toISOString(), ...(col === 'purchases' ? { boxes: 0, bottles: 0, total: 0, supplier: 'UNDONE' } : { amount: 0 }), ...(col === 'expenses' ? { note: 'UNDONE' } : {}) };
+  const field = col === 'payments' ? 'cashPayments' : 'cashExpenses';
+  if (isCloudActive()) {
+    const inc = firebase.firestore.FieldValue.increment, batch = dbFirestore.batch();
+    batch.update(colRef(col).doc(id), change);
+    if (p) batch.update(colRef('products').doc(p.id), { stock: inc(-x.bottles) });
+    if (c) batch.update(colRef('customers').doc(c.id), { balance: inc(x.amount) });
+    if (cash) batch.update(colRef('shifts').doc(DB.currentShift.id), { [field]: inc(-x.amount) });
+    batch.commit().catch(e => showToast('Undo rejected: ' + e.message, true));
+  } else {
+    if (p) p.stock -= x.bottles;
+    if (c) c.balance = round2(c.balance + x.amount);
+    if (cash) DB.currentShift[field] = round2((DB.currentShift[field] || 0) - x.amount);
+    Object.assign(x, change);
+    saveLocal(); refreshView(col);
+    if (col === 'payments') refreshView('credit');
+  }
+  showToast('Entry undone');
+}
+
+// ===================== COUNT, SUMMARY, REORDER, SCAN =====================
+function overlay(html) {
+  const o = document.createElement('div');
+  o.className = 'modal-overlay open';
+  o.innerHTML = `<div class="modal">${html}<div class="modal-actions"><button class="btn btn-ghost" data-x>Close</button></div></div>`;
+  o.querySelector('[data-x]').onclick = () => o.remove();
+  document.body.appendChild(o);
+  return o;
+}
+function openCount() {
+  if (!isOwner()) return;
+  const o = overlay('<h2>Stock count</h2><p class="muted-sm">Stop selling while you count. Leave blank to skip.</p>'
+    + DB.products.map(p => `<label>${esc(p.name)}<input type="number" min="0" step="1" data-id="${esc(p.id)}"/></label>`).join('')
+    + '<button class="btn btn-amber btn-block" data-save>Save count</button>');
+  o.querySelector('[data-save]').onclick = () => {
+    const rows = [...o.querySelectorAll('input')].filter(i => i.value !== '' && +i.value >= 0)
+      .map(i => { const p = DB.products.find(x => x.id === i.dataset.id); return { p, n: Math.floor(+i.value) - p.stock }; }).filter(r => r.n);
+    const value = round2(rows.reduce((t, r) => t + r.n * r.p.costBox / (r.p.perBox || 1), 0));
+    if (!confirm(`${rows.length} differences. Net value at cost: ${money(value)}. Save?`)) return;
+    rows.forEach(({ p, n }) => {
+      const log = { id: uid(), date: new Date().toISOString(), productId: p.id, productName: p.name, boxes: 0, bottles: n, costBox: 0, total: 0, supplier: 'Count correction' };
+      if (isCloudActive()) {
+        const batch = dbFirestore.batch();
+        batch.set(colRef('purchases').doc(log.id), log);
+        batch.update(colRef('products').doc(p.id), { stock: firebase.firestore.FieldValue.increment(n) });
+        batch.commit().catch(e => showToast('Count rejected: ' + e.message, true));
+      } else { p.stock += n; DB.purchases.unshift(log); }
+    });
+    if (!isCloudActive()) { saveLocal(); fillProductSelects(); }
+    o.remove(); showToast('Count saved');
+  };
+}
+function shareText(text) {
+  const o = overlay(`<pre style="white-space:pre-wrap">${esc(text)}</pre><a class="btn btn-success btn-block" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(text)}">Send on WhatsApp</a>`);
+}
+function dailySummary() {
+  const today = todayStr(), on = d => d && localDateStr(d) === today;
+  const sales = DB.sales.filter(s => on(s.date) && !s.voided), pay = {};
+  sales.forEach(s => addPay(pay, s));
+  const total = k => round2(Object.values(k).reduce((a, b) => a + b, 0));
+  const text = [`GLORY DAY'S ${today}`, `Sales: ${money(total(pay))}`, ...Object.entries(pay).map(([k, v]) => `  ${k}: ${money(v)}`),
+    `Expenses: ${money(total(DB.expenses.filter(e => on(e.date)).map(e => e.amount)))}`,
+    ...DB.shifts.filter(s => on(s.closedAt)).map(s => `Cash difference (${s.closedBy}): ${money(s.difference)}`),
+    DB.currentShift ? 'A shift is still open' : '',
+    ...[DB.currentShift, ...DB.shifts].filter(s => s && on(s.openedAt) && s.stockDiffs).map(s => `Opening check (${s.openedBy}):\n${checkText(s)}`),
+    ...DB.sales.filter(s => on(s.voidedAt)).map(s => `VOID: ${s.productName} ${money(s.voidedTotal)} - ${s.voidReason}`),
+    'Low stock: ' + (DB.products.filter(p => p.stock <= p.reorder).map(p => `${p.name} (${p.stock})`).join(', ') || 'none')].filter(Boolean).join('\n');
+  summaryView(today, sales, pay, total(pay), total(DB.expenses.filter(e => on(e.date)).map(e => e.amount)), on, text);
+}
+function summaryView(today, sales, pay, sold, spent, on, text) {
+  const tile = (label, value, cls = '') => `<div class="sum-tile ${cls}"><small>${label}</small><b>${value}</b></div>`;
+  const list = (title, rows) => rows.length ? `<h3 class="chart-title">${title}</h3>${rows.map(r => `<div class="sum-line"><span>${r[0]}</span><strong>${r[1]}</strong></div>`).join('')}` : '';
+  const checks = [DB.currentShift, ...DB.shifts].filter(s => s && on(s.openedAt) && s.stockDiffs).map(s => {
+    const short = s.stockDiffs.filter(r => r.diff < 0).length, extra = s.stockDiffs.length - short;
+    return `<h3 class="chart-title">Opening check: ${esc(s.openedBy)}</h3>`
+      + list('', [['Cash counted', money(s.openingFloat)], ...(s.previousCash == null ? [] : [['Difference from last close', money(s.cashDiff)]])]).replace('<h3 class="chart-title"></h3>', '')
+      + (s.stockDiffs.length ? `<details><summary>${short} short, ${extra} extra (tap to view)</summary><table><thead><tr><th>Item</th><th>Expected</th><th>Counted</th><th>Diff</th></tr></thead><tbody>${[...s.stockDiffs].sort((x, y) => x.diff - y.diff).map(r => `<tr><td>${esc(r.name)}</td><td>${r.expected}</td><td>${r.counted}</td><td class="${r.diff < 0 ? 'danger' : 'warn'}"><strong>${r.diff > 0 ? '+' : ''}${r.diff}</strong></td></tr>`).join('')}</tbody></table></details>` : '<p class="profit">Stock matches the records</p>');
+  }).join('');
+  overlay(`<h2>Daily summary · ${today.split('-').reverse().join('/')}</h2>
+    ${DB.currentShift ? '<div class="alert-banner">A shift is still open</div>' : ''}
+    <div class="sum-grid">${tile('Sales', money(sold), 'big')}${tile('Items sold', sales.reduce((t, s) => t + s.qty, 0))}${tile('Expenses', money(spent))}</div>
+    ${list('Payments', Object.entries(pay).map(([k, v]) => [esc(k), money(v)]))}
+    ${list('Cash difference at close', DB.shifts.filter(s => on(s.closedAt)).map(s => [esc(s.closedBy), money(s.difference)]))}
+    ${checks}
+    ${list('Voided sales', DB.sales.filter(s => on(s.voidedAt)).map(s => [esc(s.productName + ': ' + s.voidReason), money(s.voidedTotal)]))}
+    ${list('Low stock', DB.products.filter(p => p.stock <= p.reorder).map(p => [esc(p.name), p.stock]))}
+    <a class="btn btn-success btn-block" style="margin-top:1rem;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(text)}">Send on WhatsApp</a>`);
+}
+function reorderList() {
+  const from = new Date(Date.now() - 30 * 864e5).toISOString(), groups = {};
+  DB.products.forEach(p => {
+    const sold = DB.sales.filter(s => s.productId === p.id && s.date >= from).reduce((t, s) => t + s.qty, 0);
+    const need = Math.max(Math.ceil(sold * 14 / 30), p.reorder || 0) - p.stock;
+    if (need <= 0) return;
+    const supplier = DB.purchases.find(x => x.productId === p.id && x.boxes > 0)?.supplier || 'No supplier';
+    (groups[supplier] ||= []).push(`  ${p.name}: ${Math.ceil(need / (p.perBox || 1))} box(es)`);
+  });
+  shareText(Object.entries(groups).map(([s, l]) => [s, ...l].join('\n')).join('\n\n') || 'Nothing to reorder');
+}
+async function scanBarcode() {
+  if (!('BarcodeDetector' in window)) return showToast('This browser cannot scan. Type the code instead.', true);
+  let stream;
+  try { stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } }); }
+  catch (e) { return showToast('Camera not allowed', true); }
+  const o = overlay('<video autoplay playsinline muted style="width:100%"></video>');
+  const video = o.querySelector('video'), detector = new BarcodeDetector();
+  video.srcObject = stream;
+  while (o.isConnected) {
+    const [found] = await detector.detect(video).catch(() => []);
+    if (found) {
+      const p = DB.products.find(x => x.sku === found.rawValue);
+      if (p) addToCart(p.id, 1); else showToast('No product has code ' + found.rawValue, true);
+      o.remove();
+    }
+    await new Promise(r => setTimeout(r, 250));
+  }
+  stream.getTracks().forEach(t => t.stop());
+}
+
+// Owner's first tap each day downloads a backup
+document.addEventListener('click', () => {
+  if (!isOwner() || !DB.sales.length || localStorage.getItem('gd_backup_day') === todayStr()) return;
+  localStorage.setItem('gd_backup_day', todayStr());
+  exportAllData();
+});
+
+// ===================== EXTRAS =====================
+function addPay(t, s) {
+  const add = (k, v) => t[k] = round2((t[k] || 0) + v);
+  if (s.payment !== 'Split' || s.voided) return add(s.payment, s.total);
+  add('Cash', s.cashPart); add('Mobile Money', s.total - s.cashPart);
+}
+function addDeposit(amount, bottles, method) {
+  const d = { id: uid(), date: new Date().toISOString(), customerName: (amount > 0 ? 'Deposit: ' : 'Empties returned: ') + Math.abs(bottles) + ' bottle(s)', amount, bottles, method, by: currentMember?.name || localUser?.name || '', byUid: currentUser?.uid || localUser?.id || '', shiftId: DB.currentShift.id };
+  if (isCloudActive()) {
+    const batch = dbFirestore.batch();
+    batch.set(colRef('payments').doc(d.id), d);
+    if (method === 'Cash') batch.update(colRef('shifts').doc(DB.currentShift.id), { cashPayments: firebase.firestore.FieldValue.increment(amount) });
+    batch.commit().catch(e => showToast('Deposit rejected: ' + e.message, true));
+  } else {
+    DB.payments.unshift(d);
+    if (method === 'Cash') DB.currentShift.cashPayments = round2((DB.currentShift.cashPayments || 0) + amount);
+    saveLocal();
+  }
+}
+function returnEmpties() {
+  if (!DB.currentShift) return showToast('Open a shift first', true);
+  const o = overlay(`<h2>Return empties</h2><select>${DB.products.filter(p => p.deposit > 0).map(p => `<option value="${esc(p.id)}">${esc(p.name)} (${money(p.deposit)})</option>`).join('')}</select><label>Bottles<input type="number" min="1" value="1"/></label><button class="btn btn-amber btn-block" data-go>Refund cash</button>`);
+  o.querySelector('[data-go]').onclick = () => {
+    const p = DB.products.find(x => x.id === o.querySelector('select').value), n = Math.floor(+o.querySelector('input').value);
+    if (!p || !(n > 0)) return showToast('Set a deposit on the product first', true);
+    addDeposit(-round2(n * p.deposit), -n, 'Cash'); o.remove(); showToast('Refund ' + money(n * p.deposit));
+  };
+}
+const held = () => JSON.parse(localStorage.getItem('gd_held') || '[]');
+function holdCart() {
+  if (!cart.length) return showToast('Cart is empty', true);
+  const name = prompt('Name for this order:');
+  if (!name) return;
+  localStorage.setItem('gd_held', JSON.stringify([...held(), { name, cart }]));
+  cart = []; renderCart(); showToast('Cart held');
+}
+function heldCarts() {
+  const list = held();
+  const o = overlay('<h2>Held carts</h2>' + (list.map((x, n) => `<button class="btn btn-ghost btn-block" data-n="${n}">${esc(x.name)} (${x.cart.length} items)</button>`).join('') || '<p>None</p>'));
+  o.querySelectorAll('[data-n]').forEach(b => b.onclick = () => {
+    if (cart.length) return showToast('Hold or finish the current cart first', true);
+    cart = list.splice(+b.dataset.n, 1)[0].cart;
+    localStorage.setItem('gd_held', JSON.stringify(list));
+    renderCart(); o.remove();
+  });
+}
+function remind(id) {
+  const c = DB.customers.find(x => x.id === id);
+  const phone = (c.phone || '').replace(/\D/g, '').replace(/^0/, '260');
+  window.open(`https://wa.me/${phone}?text=${encodeURIComponent(`Hello ${c.name}, your balance at Glory Day's is ${money(c.balance)}. Thank you.`)}`, '_blank');
+}
+function supplierBalances() {
+  if (!isOwner()) return;
+  const owing = DB.purchases.filter(p => p.total - (p.paid ?? p.total) > 0.001);
+  const o = overlay('<h2>Supplier balances</h2>' + (owing.map(p => `<button class="btn btn-ghost btn-block" data-id="${esc(p.id)}">${esc(p.supplier || 'No supplier')}: ${esc(p.productName)}, owe ${money(p.total - p.paid)}</button>`).join('') || '<p>Nothing owed</p>'));
+  o.querySelectorAll('[data-id]').forEach(b => b.onclick = () => {
+    const p = DB.purchases.find(x => x.id === b.dataset.id), owe = round2(p.total - p.paid);
+    const amt = round2(+prompt('Amount paid (K):', owe));
+    if (!(amt > 0 && amt <= owe)) return;
+    const till = confirm('Paid from the till? OK = yes, Cancel = other money');
+    if (till && !DB.currentShift) return showToast('Open a shift first', true);
+    if (isCloudActive()) {
+      const batch = dbFirestore.batch();
+      batch.update(colRef('purchases').doc(p.id), { paid: round2(p.paid + amt) });
+      if (till) batch.update(colRef('shifts').doc(DB.currentShift.id), { cashExpenses: firebase.firestore.FieldValue.increment(amt) });
+      batch.commit().catch(e => showToast(e.message, true));
+    } else {
+      p.paid = round2(p.paid + amt);
+      if (till) DB.currentShift.cashExpenses = round2((DB.currentShift.cashExpenses || 0) + amt);
+      saveLocal();
+    }
+    o.remove(); showToast('Supplier payment saved');
+  });
+}
+function profitRanking() {
+  const from = new Date(Date.now() - 30 * 864e5).toISOString();
+  const rows = DB.products.map(p => [p.name, round2(DB.sales.filter(s => s.productId === p.id && s.date >= from).reduce((t, s) => t + s.profit, 0))]).sort((a, b) => b[1] - a[1]);
+  const line = ([n, v]) => `  ${n}: ${money(v)}`;
+  shareText(['Profit, last 30 days', 'Best:', ...rows.slice(0, 5).map(line), 'Slowest:', ...rows.slice(-5).reverse().map(line)].join('\n'));
+}
+function tick() {
+  const t = document.body.appendChild(Object.assign(document.createElement('div'), { id: 'tick', textContent: '✓' }));
+  setTimeout(() => t.remove(), 800);
+}
+const syncPill = document.getElementById('sync-status');
+new MutationObserver(() => syncPill.classList.toggle('busy', syncPill.textContent.startsWith('Syncing'))).observe(syncPill, { childList: true, characterData: true, subtree: true });
+document.querySelector('[data-view=dashboard]').addEventListener('click', () => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const el = document.getElementById('dash-sales-today'), end = el.textContent, value = +end.replace(/[^\d.]/g, ''), start = performance.now();
+  const step = now => { const f = Math.min(1, (now - start) / 400); el.textContent = f < 1 ? money(value * f) : end; if (f < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+});
+
+// Event listeners
+document.getElementById('inv-search').addEventListener('input', renderInventory);
+document.getElementById('inv-filter').addEventListener('change', renderInventory);
+document.getElementById('report-from').addEventListener('change', renderReport);
+document.getElementById('report-to').addEventListener('change', renderReport);
+
+// Init
+document.getElementById('report-from').value = monthStart();
+document.getElementById('report-to').value = todayStr();
+document.getElementById('sales-from').value = monthStart();
+document.getElementById('sales-to').value = todayStr();
+document.getElementById('store-id-input').value = DB.storeId || DEFAULT_STORE_ID;
+
+checkLock();
+applyRoleUI();
+updateSyncStatus();
+refreshDashboard();
+fillProductSelects();
+fillStaffSelects();
+fillCustomerSelects();
+updateShiftUI();
+if (!DB.firebaseConfig) {
+  if (!DB.priceListAdded) loadStarterProducts(true);
+  showLogin();
+}
+
+if (DB.firebaseConfig) {
+  if (!DB.lastSync && (DB.sales.length || DB.products.length) && !localStorage.getItem('gd_before_cloud')) localStorage.setItem('gd_before_cloud', JSON.stringify(DB));
+  document.getElementById('firebase-config').value = typeof DB.firebaseConfig === 'string'
+    ? DB.firebaseConfig
+    : JSON.stringify(DB.firebaseConfig, null, 2);
+  document.getElementById('auth-screen').classList.add('open');
+  initFirebase(DB.firebaseConfig).then(ok => {
+    if (!ok) document.getElementById('auth-error').textContent = 'Login could not load. Connect to the internet, then close and reopen the app.';
+  });
+}
+</script>
+</body>
+</html>
